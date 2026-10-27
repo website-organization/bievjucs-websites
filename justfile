@@ -28,3 +28,7 @@ typecheck:
 
 manual-python file:
     .venv/bin/python "$1"
+
+check-previews:
+    curl --fail --silent --show-error --output /dev/null http://127.0.0.1:4173/
+    curl --fail --silent --show-error --output /dev/null http://127.0.0.1:4174/
