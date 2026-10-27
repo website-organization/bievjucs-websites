@@ -7,7 +7,7 @@ import uuid
 from pathlib import Path
 
 from remote import command, connection
-from storage import digest_tree, validate_slug
+from storage import digest_tree, validate_publication, validate_slug
 
 action, slug, *arguments = sys.argv[1:]
 validate_slug(slug)
@@ -18,6 +18,7 @@ if action == "publish":
     if not re.fullmatch("[0-9a-f]{40}", version) or not re.fullmatch(r"\d{1,12}", sequence):
         raise SystemExit("Commit-SHA und numerische Veröffentlichungsfolge erforderlich")
     digest_tree(Path("dist") / slug)
+    validate_publication(Path("dist") / slug, slug, version, int(sequence))
 elif arguments != [f"DELETE:{slug}"]:
     raise SystemExit("Explizite Löschbestätigung erforderlich")
 options, destination, port, storage = connection()

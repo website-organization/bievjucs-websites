@@ -5,7 +5,7 @@ import sys
 import uuid
 from pathlib import Path
 
-from storage import active_release, digest_tree, site_lock, sync_directory, validate_slug
+from storage import active_release, digest_tree, site_lock, sync_directory, validate_publication, validate_slug
 
 slug, version, location, sequence_text = sys.argv[1:]
 validate_slug(slug)
@@ -14,6 +14,7 @@ if not re.fullmatch("[0-9a-f]{40}", version) or not re.fullmatch(r"\d{1,12}", se
 sequence = int(sequence_text)
 source = Path("dist") / slug
 fingerprints = digest_tree(source)
+validate_publication(source, slug, version, sequence)
 storage = Path(location).resolve()
 with site_lock(storage, slug):
     site = storage / slug
