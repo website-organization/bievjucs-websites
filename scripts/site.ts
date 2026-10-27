@@ -1,10 +1,15 @@
-import { existsSync } from "node:fs";
+import { existsSync, lstatSync } from "node:fs";
 import { resolve } from "node:path";
-import { build, createServer } from "vite";
+import { build, createLogger, createServer } from "vite";
+import { htmlEntries } from "./site-entries";
+import { siteGuard } from "./site-guard";
 
 const [command, slug] = process.argv.slice(2);
 if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error("Ungültiger Website-Slug");
 const root = resolve("all_websites", slug);
+if (lstatSync("all_websites").isSymbolicLink() || (existsSync(root) && lstatSync(root).isSymbolicLink())) {
+  throw new Error("Website-Verzeichnis darf kein Symlink sein");
+}
 if (!existsSync(resolve(root, "index.html"))) throw new Error("Website fehlt");
 const port = Number(process.env.SITE_PREVIEW_PORT ?? "4173");
 if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error("Ungültiger Vorschau-Port");
@@ -17,7 +22,17 @@ if (releaseCommit && (!/^[a-f0-9]{40}$/.test(releaseCommit) || !/^\d{1,12}$/.tes
 }
 const base = releaseCommit ? `/_releases/${releaseSequence?.padStart(12, "0")}-${releaseCommit}/` : "/";
 if (command === "build") {
-  await build({ ...configuration, base, build: { outDir: resolve("dist", slug), emptyOutDir: true } });
+  const logger = createLogger();
+  await build({
+    ...configuration,
+    customLogger: logger,
+    plugins: [siteGuard(root)],
+    worker: { plugins: () => [siteGuard(root)] },
+    css: { postcss: { plugins: [] } },
+    base,
+    build: { outDir: resolve("dist", slug), emptyOutDir: true, rollupOptions: { input: htmlEntries(root) } },
+  });
+  if (logger.hasWarned) throw new Error(`all_websites/${slug}/index.html: Website-Build enthält Warnungen`);
 } else if (command === "preview") {
   const server = await createServer(configuration);
   await server.listen();

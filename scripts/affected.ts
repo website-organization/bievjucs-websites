@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 import typescript from "typescript";
+import { htmlEntries } from "./site-entries";
 
 const [before, after] = process.argv.slice(2);
 if (!before || !after || !/^[a-f0-9]{40}$/.test(before) || !/^[a-f0-9]{40}$/.test(after)) throw new Error("Commit-SHAs erforderlich");
@@ -9,7 +10,6 @@ const argumentsList = /^0+$/.test(before) ? ["ls-tree", "-r", "--name-only", "-z
 const changed = new Set(execFileSync("git", argumentsList, { encoding: "utf8" }).split("\0").filter(Boolean));
 const root = process.cwd();
 const sites = readdirSync("all_websites").filter((slug) => existsSync(resolve("all_websites", slug, "index.html")));
-const common = ["package.json", "tsconfig.json", "scripts/site.ts"];
 const options: typescript.CompilerOptions = { moduleResolution: typescript.ModuleResolutionKind.Bundler };
 
 function dependencies(path: string, siteRoot: string, visited = new Set<string>()): Set<string> {
@@ -37,10 +37,11 @@ function dependencies(path: string, siteRoot: string, visited = new Set<string>(
   return visited;
 }
 
+const common = ["package.json", "tsconfig.json", ...dependencies(resolve("scripts/site.ts"), root)];
 const affected = sites.filter((slug) => {
   const direct = [...changed].some((path) => path.startsWith(`all_websites/${slug}/`));
   const siteRoot = resolve("all_websites", slug);
-  const transitive = [...dependencies(resolve(siteRoot, "index.html"), siteRoot)].some((path) => changed.has(path));
+  const transitive = htmlEntries(siteRoot).some((entry) => [...dependencies(entry, siteRoot)].some((path) => changed.has(path)));
   return direct || transitive || common.some((path) => changed.has(path));
 });
 process.stdout.write(JSON.stringify(affected) + "\n");
