@@ -1,8 +1,10 @@
 set positional-arguments
 
-setup:
+prepare-python:
     test -d .venv || python3 -m venv .venv
     .venv/bin/pip install ruff==0.14.3
+
+setup: prepare-python
     npm install --package-lock=false --no-audit --no-fund
 
 lint-changed:
@@ -32,3 +34,18 @@ manual-python file:
 check-previews:
     curl --fail --silent --show-error --output /dev/null http://127.0.0.1:4173/
     curl --fail --silent --show-error --output /dev/null http://127.0.0.1:4174/
+
+publish-local slug version sequence="0":
+    .venv/bin/python scripts/publish.py "$1" "$2" .local/webstore "$3"
+
+delete-local slug confirmation:
+    .venv/bin/python scripts/delete_published.py "$1" .local/webstore "$2"
+
+publish-site slug version sequence:
+    .venv/bin/python scripts/remote_release.py publish "$1" "$2" "$3"
+
+delete-site slug confirmation:
+    .venv/bin/python scripts/remote_release.py delete "$1" "$2"
+
+check-workflows:
+    .venv/bin/python scripts/check_workflows.py
