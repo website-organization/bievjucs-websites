@@ -1,5 +1,6 @@
 import fcntl
 import hashlib
+import json
 import os
 import re
 from contextlib import contextmanager
@@ -36,6 +37,23 @@ def digest_tree(directory):
     if "index.html" not in records:
         raise ValueError("Artefakt enthält keine index.html")
     return records
+
+
+def validate_publication(directory, slug, version, sequence):
+    path = directory / ".website-release.json"
+    if not path.exists():
+        return
+    if path.is_symlink() or not path.is_file() or path.stat().st_size > 4096:
+        raise ValueError("Website-Veröffentlichungsnachweis ist ungültig")
+    record = json.loads(path.read_text())
+    if not isinstance(record, dict) or set(record) != {"version", "slug", "commit", "sequence", "source_tree"}:
+        raise ValueError("Website-Veröffentlichungsnachweis ist unvollständig")
+    if type(record["version"]) is not int or record["version"] != 1 or type(record["sequence"]) is not int:
+        raise ValueError("Website-Veröffentlichungsnachweis hat keine gültige Version")
+    if record["slug"] != slug or record["commit"] != version or record["sequence"] != sequence:
+        raise ValueError("Website-Veröffentlichungsnachweis gehört zu einem anderen Artefakt")
+    if not isinstance(record["source_tree"], str) or not re.fullmatch("[0-9a-f]{40}", record["source_tree"]):
+        raise ValueError("Website-Quellversion ist ungültig")
 
 
 def active_release(site):

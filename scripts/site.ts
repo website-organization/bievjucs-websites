@@ -4,6 +4,7 @@ import { build, createLogger, createServer } from "vite";
 import { htmlEntries } from "./site-entries";
 import { siteGuard } from "./site-guard";
 import { svgMedia } from "./svg-media";
+import { writeRelease } from "./site-release";
 
 const [command, slug] = process.argv.slice(2);
 if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error("Ungültiger Website-Slug");
@@ -45,6 +46,7 @@ if (command === "build") {
     },
   });
   if (logger.hasWarned) throw new Error(`all_websites/${slug}/index.html: Website-Build enthält Warnungen`);
+  writeRelease(slug, releaseCommit, releaseSequence);
 } else if (command === "preview") {
   const server = await createServer(configuration);
   await server.listen();
