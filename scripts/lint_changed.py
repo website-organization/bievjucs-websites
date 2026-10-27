@@ -17,7 +17,22 @@ def main():
     files = git_files("ls-files", "-z", "--cached", "--others", "--exclude-standard")
     existing = [Path(name) for name in sorted(files) if Path(name).is_file()]
     for path in existing:
-        if path.suffix in {".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".woff2", ".mp4"}:
+        if path.suffix.lower() in {
+            ".png",
+            ".jpg",
+            ".jpeg",
+            ".webp",
+            ".gif",
+            ".ico",
+            ".woff2",
+            ".mp4",
+            ".svgz",
+            ".avif",
+            ".webm",
+            ".ogg",
+            ".wav",
+            ".mp3",
+        }:
             continue
         lines = path.read_text().splitlines()
         if len(lines) > 150 or any(len(line) > 150 for line in lines):

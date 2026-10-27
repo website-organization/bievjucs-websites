@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { build, createLogger, createServer } from "vite";
 import { htmlEntries } from "./site-entries";
 import { siteGuard } from "./site-guard";
+import { svgMedia } from "./svg-media";
 
 const [command, slug] = process.argv.slice(2);
 if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error("Ungültiger Website-Slug");
@@ -13,7 +14,13 @@ if (lstatSync("all_websites").isSymbolicLink() || (existsSync(root) && lstatSync
 if (!existsSync(resolve(root, "index.html"))) throw new Error("Website fehlt");
 const port = Number(process.env.SITE_PREVIEW_PORT ?? "4173");
 if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error("Ungültiger Vorschau-Port");
-const configuration = { root, configFile: false as const, server: { host: "127.0.0.1", port, strictPort: true } };
+const configuration = {
+  root,
+  configFile: false as const,
+  assetsInclude: ["**/*.svgz"],
+  plugins: [svgMedia()],
+  server: { host: "127.0.0.1", port, strictPort: true },
+};
 const releaseCommit = process.env.SITE_RELEASE_COMMIT;
 const releaseSequence = process.env.SITE_RELEASE_SEQUENCE;
 if (Boolean(releaseCommit) !== Boolean(releaseSequence)) throw new Error("Commit und Veröffentlichungsfolge gemeinsam angeben");
@@ -26,11 +33,16 @@ if (command === "build") {
   await build({
     ...configuration,
     customLogger: logger,
-    plugins: [siteGuard(root)],
-    worker: { plugins: () => [siteGuard(root)] },
+    plugins: [svgMedia(), siteGuard(root)],
+    worker: { plugins: () => [svgMedia(), siteGuard(root)] },
     css: { postcss: { plugins: [] } },
     base,
-    build: { outDir: resolve("dist", slug), emptyOutDir: true, rollupOptions: { input: htmlEntries(root) } },
+    build: {
+      outDir: resolve("dist", slug),
+      emptyOutDir: true,
+      assetsInlineLimit: (path) => (path.toLowerCase().endsWith(".svgz") ? false : undefined),
+      rollupOptions: { input: htmlEntries(root) },
+    },
   });
   if (logger.hasWarned) throw new Error(`all_websites/${slug}/index.html: Website-Build enthält Warnungen`);
 } else if (command === "preview") {
