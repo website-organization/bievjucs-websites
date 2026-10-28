@@ -16,6 +16,9 @@ build-site slug:
 preview-site slug:
     node --import tsx scripts/site.ts preview "$1"
 
+browser *arguments:
+    playwright-cli "$@"
+
 affected-sites before after:
     node --import tsx scripts/affected.ts "$1" "$2"
 
