@@ -4,6 +4,7 @@ import json
 import os
 import re
 from contextlib import contextmanager
+from datetime import UTC, datetime
 from pathlib import Path
 
 slug_pattern = r"[a-z0-9]+(?:-[a-z0-9]+)*"
@@ -75,3 +76,27 @@ def sync_directory(directory):
         os.fsync(descriptor)
     finally:
         os.close(descriptor)
+
+
+def record_first_publication(site, legacy=True):
+    marker = site / ".first-published-at"
+    if marker.is_symlink() or marker.exists() and (not marker.is_file() or marker.stat().st_size > 100):
+        raise ValueError("Ungültiger erster Veröffentlichungszeitpunkt")
+    if marker.exists():
+        value = datetime.fromisoformat(marker.read_text().strip())
+        if value.tzinfo is None:
+            raise ValueError("Erster Veröffentlichungszeitpunkt benötigt eine Zeitzone")
+        return
+    if not active_release(site):
+        return
+    timestamps = [(site / "current").lstat().st_mtime]
+    if legacy:
+        for path in (site / "releases").iterdir():
+            if re.fullmatch(r"\d{12}-[0-9a-f]{40}", path.name) and not path.is_symlink() and path.is_dir():
+                timestamps.append(path.stat().st_mtime)
+    timestamp = datetime.fromtimestamp(min(timestamps), UTC).isoformat()
+    with marker.open("x") as output:
+        output.write(timestamp + "\n")
+        output.flush()
+        os.fsync(output.fileno())
+    sync_directory(site)

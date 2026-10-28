@@ -50,5 +50,11 @@ publish-site slug version sequence:
 delete-site slug confirmation:
     .venv/bin/python scripts/remote_release.py delete "$1" "$2"
 
+purge-demo slug version sequence confirmation:
+    .venv/bin/python scripts/remote_release.py purge "$1" "$2" "$3" "$4"
+
+purge-demo-local slug version sequence confirmation:
+    .venv/bin/python scripts/purge_demo.py "$1" "$2" "$3" .local/webstore "$4"
+
 check-workflows:
     .venv/bin/python scripts/check_workflows.py

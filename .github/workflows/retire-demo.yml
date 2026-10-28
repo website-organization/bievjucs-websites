@@ -1,0 +1,65 @@
+name: Retire a versioned demo
+run-name: Retire demo ${{ inputs.operation }}
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: Website slug
+        required: true
+        type: string
+      commit:
+        description: Exact preview commit
+        required: true
+        type: string
+      sequence:
+        description: Exact preview release sequence
+        required: true
+        type: string
+      operation:
+        description: Persistent cleanup operation identifier
+        required: true
+        type: string
+      confirmation:
+        description: PURGE slug sequence and commit confirmation
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: website-${{ inputs.slug }}
+  cancel-in-progress: false
+jobs:
+  retire:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.13.8"
+      - uses: extractions/setup-just@f8a3cce218d9f83db3a2ecd90e41ac3de6cdfd9b
+        with:
+          just-version: "1.36.0"
+      - run: just prepare-python
+      - name: Validate cleanup correlation
+        env:
+          OPERATION: ${{ inputs.operation }}
+        run: python -c "import os,re; assert re.fullmatch('[0-9a-f]{32}', os.environ['OPERATION'])"
+      - name: Recheck current retirement eligibility
+        env:
+          OPERATION: ${{ inputs.operation }}
+        run: >-
+          curl --fail --silent --show-error --max-time 20
+          "https://kunden.bievjucs-websites.de/api/demo-retirements/$OPERATION/authorize"
+      - name: Remove only the exact demo publication
+        env:
+          WEBSITE_SLUG: ${{ inputs.slug }}
+          WEBSITE_COMMIT: ${{ inputs.commit }}
+          WEBSITE_SEQUENCE: ${{ inputs.sequence }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+          WEBSITES_SSH_HOST: ${{ vars.WEBSITES_SSH_HOST }}
+          WEBSITES_SSH_USER: ${{ vars.WEBSITES_SSH_USER }}
+          WEBSITES_SSH_PORT: ${{ vars.WEBSITES_SSH_PORT || '22' }}
+          WEBSITES_STORAGE: ${{ vars.WEBSITES_STORAGE || '/srv/website-project/websites' }}
+          WEBSITES_SSH_KEY: ${{ secrets.WEBSITES_SSH_KEY }}
+          WEBSITES_SSH_HOST_KEYS: ${{ secrets.WEBSITES_SSH_HOST_KEYS }}
+        run: just purge-demo "$WEBSITE_SLUG" "$WEBSITE_COMMIT" "$WEBSITE_SEQUENCE" "$CONFIRMATION"
