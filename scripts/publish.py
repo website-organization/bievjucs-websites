@@ -5,7 +5,7 @@ import sys
 import uuid
 from pathlib import Path
 
-from storage import active_release, digest_tree, site_lock, sync_directory, validate_publication, validate_slug
+from storage import active_release, digest_tree, record_first_publication, site_lock, sync_directory, validate_publication, validate_slug
 
 slug, version, location, sequence_text = sys.argv[1:]
 validate_slug(slug)
@@ -25,6 +25,8 @@ with site_lock(storage, slug):
         raise SystemExit("Release-Speicher darf kein Symlink sein")
     releases.mkdir(parents=True, exist_ok=True)
     active = active_release(site)
+    if active:
+        record_first_publication(site)
     if active and active[0] > sequence:
         print(f"{slug}: Neuere Veröffentlichung bleibt aktiv.")
         raise SystemExit(0)
@@ -57,6 +59,7 @@ with site_lock(storage, slug):
         switch.symlink_to(f"releases/{release.name}")
         os.replace(switch, site / "current")
         sync_directory(site)
+        record_first_publication(site, legacy=False)
     finally:
         if temporary.exists():
             shutil.rmtree(temporary)
