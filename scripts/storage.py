@@ -4,7 +4,7 @@ import json
 import os
 import re
 from contextlib import contextmanager
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 slug_pattern = r"[a-z0-9]+(?:-[a-z0-9]+)*"
@@ -94,7 +94,7 @@ def record_first_publication(site, legacy=True):
         for path in (site / "releases").iterdir():
             if re.fullmatch(r"\d{12}-[0-9a-f]{40}", path.name) and not path.is_symlink() and path.is_dir():
                 timestamps.append(path.stat().st_mtime)
-    timestamp = datetime.fromtimestamp(min(timestamps), UTC).isoformat()
+    timestamp = datetime.fromtimestamp(min(timestamps), timezone.utc).isoformat()
     with marker.open("x") as output:
         output.write(timestamp + "\n")
         output.flush()
