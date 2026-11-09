@@ -36,14 +36,11 @@ with tarfile.open(fileobj=archive, mode="w:gz") as package:
     if action == "publish":
         package.add(Path("dist") / slug, arcname=f"dist/{slug}")
 quoted = shlex.quote(workspace)
-extract = f"umask 022; mkdir -p {quoted} && tar -xz -C {quoted}"
-try:
-    command(options, destination, port, extract, archive.getvalue())
-    program = {"publish": "publish.py", "delete": "delete_published.py", "purge": "purge_demo.py"}[action]
-    parameters = [slug, version, storage, sequence] if action == "publish" else [slug, storage, arguments[0]]
-    if action == "purge":
-        parameters = [slug, version, sequence, storage, confirmation]
-    operation = shlex.join(["python3", f"scripts/{program}", *parameters])
-    command(options, destination, port, f"cd {quoted} && {operation}")
-finally:
-    command(options, destination, port, f"rm -rf -- {quoted}")
+program = {"publish": "publish.py", "delete": "delete_published.py", "purge": "purge_demo.py"}[action]
+parameters = [slug, version, storage, sequence] if action == "publish" else [slug, storage, arguments[0]]
+if action == "purge":
+    parameters = [slug, version, sequence, storage, confirmation]
+operation = shlex.join(["python3", f"scripts/{program}", *parameters])
+cleanup = shlex.quote(f"rm -rf -- {quoted}")
+script = f"set -eu; umask 022; trap {cleanup} EXIT; mkdir -p {quoted}; tar -xz -C {quoted}; cd {quoted}; {operation}"
+command(options, destination, port, script, archive.getvalue())
