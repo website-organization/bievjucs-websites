@@ -21,6 +21,16 @@ def connection():
     hosts = directory / "known_hosts"
     for path, variable in [(key, "WEBSITES_SSH_KEY"), (hosts, "WEBSITES_SSH_HOST_KEYS")]:
         value = os.environ.get(variable)
+        filename = os.environ.get(variable + "_FILE")
+        if value and filename:
+            raise ValueError(f"{variable} nur direkt oder als Datei konfigurieren")
+        if filename:
+            source = Path(filename)
+            if source.is_symlink() or not source.is_file() or source.stat().st_size > 65536:
+                raise ValueError(f"{variable} benötigt eine begrenzte reguläre Datei")
+            if variable == "WEBSITES_SSH_KEY" and source.stat().st_mode & 0o077:
+                raise ValueError("Privater Publisher-Schlüssel benötigt private Dateirechte")
+            value = source.read_text()
         if not value:
             raise ValueError(f"{variable} fehlt")
         descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)

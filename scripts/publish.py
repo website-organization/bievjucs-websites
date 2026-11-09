@@ -39,6 +39,9 @@ with site_lock(storage, slug):
         if release.exists():
             if digest_tree(release) != fingerprints:
                 raise SystemExit("Versionierte Artefakte sind unveränderlich")
+            if active == (sequence, version):
+                print(f"{slug}: Geprüfte Version ist bereits aktiv.")
+                raise SystemExit(0)
         else:
             shutil.copytree(source, temporary)
             temporary.chmod(0o755)
