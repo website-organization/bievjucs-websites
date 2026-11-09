@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leistungen · Maier Elektrowunder</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/emblem.svgz" />
+    <link rel="stylesheet" href="../assets/style.css" />
+    <script type="module" src="../assets/main.ts"></script>
+  </head>
+  <body>
+    <header class="header wrap">
+      <a class="identity" href="../index.html">
+        <img src="../assets/emblem.svgz" alt="Fiktives Firmenzeichen von Maier Elektrowunder" />
+        <span class="brand">Maier Elektrowunder</span>
+      </a>
+      <p class="stamp">Kabel gut. Alles gut. Seit gestern im Internet!</p>
+      <nav aria-label="Hauptnavigation">
+        <a href="../index.html">Start</a>
+        <a href="page-2.html" aria-current="page">Leistungen &amp; Preise</a>
+        <a href="page-3.html">Kontakt &amp; Team</a>
+        <a href="page-4.html">Impressum</a>
+      </nav>
+    </header>
+    <main class="wrap inner-page">
+      <p class="eyebrow">Maier Elektrowunder</p>
+      <h1>Leistungen und Preise</h1>
+      <section class="section">
+        <h2>Unsere fiktive Musterpreisliste</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Leistung</th>
+                <th>Hinweis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Steckdosen &amp; Schalter</td>
+                <td>Standardleistung nach Wunsch</td>
+              </tr>
+              <tr>
+                <td>Licht &amp; Leuchten</td>
+                <td>Ausführliche Beratung inklusive</td>
+              </tr>
+              <tr>
+                <td>Geräteprüfung</td>
+                <td>Spezialleistung nach Absprache</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="calculator-panel">
+        <div>
+          <h2>Musterpreis berechnen</h2>
+          <p>Grundpauschale 25 EUR + 55 EUR pro Einheit. Die optionale Ergänzung kostet 15 EUR.</p>
+          <p>Die Berechnung ist eine lokale Demonstration und kein verbindliches Angebot.</p>
+        </div>
+        <form
+          id="calculator"
+          action="https://target-mock-site-01-original.bievjucs-websites.de/leistungen.html#preis"
+          method="get"
+          data-base="25"
+          data-rate="55"
+        >
+          <label for="hours">Arbeitsstunden</label>
+          <input id="hours" name="hours" type="number" value="1" min="1" max="8" step="1" required />
+          <label class="checkbox">
+            <input id="extra" name="extra" type="checkbox" value="yes" />
+            Optionale Ergänzung (+15 EUR)
+          </label>
+          <button type="submit">Musterpreis berechnen</button>
+          <output id="preis" for="hours extra" aria-live="polite">80,00 EUR</output>
+        </form>
+      </section>
+      <a class="button page-cta" href="page-3.html">Zur Testanfrage <span aria-hidden="true">↗</span></a>
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        <p class="test-note">Fiktive Testwebsite für den kontrollierten Website-Ablauf. Keine echten Aufträge oder Termine.</p>
+        <div class="footer-bottom">
+          <p>Maier Elektrowunder · Mara Muster · Beispielgasse 11 · 00000 Musterstadt</p>
+          <p><a href="page-4.html">Impressum &amp; Datenschutz</a> · <a href="page-3.html">Kontakt</a></p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
