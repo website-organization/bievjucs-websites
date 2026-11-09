@@ -47,9 +47,10 @@ jobs:
     env:
       WEBSITE_SLUG: ${{ matrix.slug }}
       SITE_RELEASE_COMMIT: ${{ github.sha }}
-      SITE_RELEASE_SEQUENCE: ${{ github.run_number }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version-file: .nvmrc
@@ -60,6 +61,8 @@ jobs:
         with:
           just-version: "1.36.0"
       - run: just setup
+      - name: Select immutable publication sequence
+        run: echo "SITE_RELEASE_SEQUENCE=$(just release-sequence "$SITE_RELEASE_COMMIT")" >> "$GITHUB_ENV"
       - run: just build-site "$WEBSITE_SLUG"
       - name: Publish this slug atomically
         env:

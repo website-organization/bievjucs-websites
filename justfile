@@ -13,6 +13,9 @@ lint-changed:
 build-site slug:
     node --import tsx scripts/site.ts build "$1"
 
+release-sequence commit:
+    node --import tsx scripts/release-sequence.ts "$1"
+
 preview-site slug:
     node --import tsx scripts/site.ts preview "$1"
 
