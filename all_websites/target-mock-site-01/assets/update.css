@@ -1,0 +1,13 @@
+.hero-copy .mock-update {
+  margin-bottom: 20px;
+}
+
+.update-image {
+  margin-top: 32px;
+}
+
+.update-image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
