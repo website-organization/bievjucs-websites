@@ -9,7 +9,7 @@ import { writeRelease } from "./site-release";
 const [command, slug] = process.argv.slice(2);
 if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error("Ungültiger Website-Slug");
 const root = resolve("all_websites", slug);
-if (lstatSync("all_websites").isSymbolicLink() || (existsSync(root) && lstatSync(root).isSymbolicLink())) {
+if ((existsSync("all_websites") && lstatSync("all_websites").isSymbolicLink()) || (existsSync(root) && lstatSync(root).isSymbolicLink())) {
   throw new Error("Website-Verzeichnis darf kein Symlink sein");
 }
 if (!existsSync(resolve(root, "index.html"))) throw new Error("Website fehlt");
