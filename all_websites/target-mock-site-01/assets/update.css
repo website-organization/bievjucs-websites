@@ -1,0 +1,16 @@
+.hero-copy .update-sentence {
+  margin-bottom: 20px;
+}
+
+.update-media {
+  display: grid;
+  gap: 24px;
+}
+
+.update-media img,
+.update-media video {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+}
