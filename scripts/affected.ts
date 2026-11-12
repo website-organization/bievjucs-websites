@@ -9,7 +9,7 @@ if (!before || !after || !/^[a-f0-9]{40}$/.test(before) || !/^[a-f0-9]{40}$/.tes
 const argumentsList = /^0+$/.test(before) ? ["ls-tree", "-r", "--name-only", "-z", after] : ["diff", before, after, "--name-only", "-z"];
 const changed = new Set(execFileSync("git", argumentsList, { encoding: "utf8" }).split("\0").filter(Boolean));
 const root = process.cwd();
-const sites = readdirSync("all_websites").filter((slug) => existsSync(resolve("all_websites", slug, "index.html")));
+const sites = existsSync("all_websites") ? readdirSync("all_websites").filter((slug) => existsSync(resolve("all_websites", slug, "index.html"))) : [];
 const options: typescript.CompilerOptions = { moduleResolution: typescript.ModuleResolutionKind.Bundler };
 
 function dependencies(path: string, siteRoot: string, visited = new Set<string>()): Set<string> {
