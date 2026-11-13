@@ -7,6 +7,7 @@
   --line: #d5d8ca;
 }
 * { box-sizing: border-box; }
+html, body { height: 100%; overflow: clip; }
 body { margin: 0; font-size: 16px; line-height: 1.65; }
 a { color: inherit; text-underline-offset: 5px; }
 a:hover { color: #a63f1c; }
