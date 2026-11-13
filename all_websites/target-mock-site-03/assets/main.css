@@ -8,6 +8,7 @@
   --orange: #eeaa69;
   --line: #d6dbd0;
 }
+html, body { height: 100%; overflow: hidden; overflow: clip; }
 * { box-sizing: border-box; }
 body { margin: 0; }
 body, input, select, textarea, button { font-size: 16px; }
