@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kontakt · Radwerk Beispiel</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/emblem.svgz" />
+    <link rel="stylesheet" href="../assets/style.css" />
+    <script type="module" src="../assets/main.ts"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand-row wrap">
+        <img src="../assets/emblem.svgz" alt="Fiktives Firmenzeichen von Radwerk Beispiel" width="54" height="54" />
+        <p class="brand">Radwerk Beispiel</p>
+        <p class="stamp">Wir bringen Ihr Fahrrad wieder in Schwung!</p>
+      </div>
+      <nav class="wrap" aria-label="Hauptnavigation">
+        <a href="../index.html">Start</a>
+        <a href="page-2.html">Leistungen &amp; Preise</a>
+        <a href="page-3.html" aria-current="page">Kontakt &amp; Team</a>
+        <a href="page-4.html">Impressum</a>
+      </nav>
+    </header>
+    <main class="wrap inner-main">
+      <h1>Kontakt und Team</h1>
+      <div class="contact-layout">
+        <div>
+          <p class="intro">Ihre erfundene Ansprechperson: Lina Beispiel.</p>
+          <p>Wir freuen uns über Testanfragen, senden aber keine Nachrichten.</p>
+          <address>Testweg 33<br />00000 Fantasiehausen<br />Deutschland</address>
+          <p class="contact-links">
+            <a href="tel:+490000000003">+49&nbsp;0000&nbsp;000003</a> ·
+            <a href="mailto:hallo@schief-und-schoen.invalid">hallo@schief-und-schoen.invalid</a>
+          </p>
+          <section class="opening">
+            <h2>Erfundene Öffnungszeiten</h2>
+            <table>
+              <caption>
+                Testzeiten
+              </caption>
+              <tbody>
+                <tr>
+                  <th scope="row">Montag bis Freitag</th>
+                  <td>09:00 bis 17:00 Uhr</td>
+                </tr>
+                <tr>
+                  <th scope="row">Samstag</th>
+                  <td>Nach fiktiver Vereinbarung</td>
+                </tr>
+                <tr>
+                  <th scope="row">Sonntag</th>
+                  <td>Geschlossen</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+        <section class="form-panel">
+          <h2>Lokale Testanfrage</h2>
+          <form
+            id="contact"
+            action="https://target-mock-site-03-original.bievjucs-websites.de/kontakt.html"
+            method="get"
+            enctype="application/x-www-form-urlencoded"
+          >
+            <label for="name">Ihr Name</label>
+            <input id="name" name="name" type="text" value="" maxlength="100" required />
+            <label for="email">Ihre E-Mail</label>
+            <input id="email" name="email" type="email" value="" required />
+            <label for="topic">Thema</label>
+            <select id="topic" name="topic">
+              <option value="service">Leistung</option>
+              <option value="appointment">Termin</option>
+              <option value="other">Andere Testfrage</option>
+            </select>
+            <label for="message">Ihre Nachricht</label>
+            <textarea id="message" name="message" maxlength="2000" rows="5" required></textarea>
+            <button type="submit">Testanfrage lokal anzeigen</button>
+          </form>
+          <p id="contact-status" role="status">Es wird nichts versendet oder gespeichert.</p>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        <p class="test-note">Fiktive Testwebsite für den kontrollierten Website-Ablauf. Keine echten Aufträge oder Termine.</p>
+        <div class="footer-row">
+          <p>Radwerk Beispiel · Lina Beispiel · Testweg 33 · 00000 Fantasiehausen</p>
+          <p><a href="page-4.html">Impressum &amp; Datenschutz</a> · <a href="page-3.html">Kontakt</a></p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
