@@ -1,0 +1,17 @@
+.update-image {
+  padding-top: 32px;
+}
+
+.update-image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.job-offer {
+  border-top: 1px solid var(--line);
+}
+
+.job-offer h2 {
+  margin-bottom: 20px;
+}
