@@ -79,9 +79,19 @@ export function mountPanorama(
   button(messages.zoomOut, () => changePanoramaZoom(viewer, view, tour, 10)).dataset.panoramaAction = "zoom-out";
   button(messages.fullscreen, () => viewer.toggleFullscreen()).dataset.panoramaAction = "fullscreen";
   bindPanorama(container, view, navigation, status, viewer, tour, messages);
+  const fallbacks = [...document.querySelectorAll<HTMLElement>("nav[data-panorama-fallback]")].filter(
+    (element) => element.getAttribute("data-panorama-fallback")?.replace(/[\t\n\r]/gu, "") === tour.initial,
+  );
+  const showFallbacks = (hidden: boolean): void =>
+    fallbacks.forEach((element) => {
+      element.hidden = hidden;
+    });
+  viewer.on("load", () => showFallbacks(true));
+  viewer.on("error", () => showFallbacks(false));
   const disposeInformation = information ? panoramaInformation(container, navigation, information, messages) : undefined;
   const destroy = viewer.destroy.bind(viewer);
   viewer.destroy = () => {
+    showFallbacks(false);
     disposeInformation?.();
     destroy();
     view.remove();
