@@ -1,0 +1,7 @@
+:root .slide img { width: auto; margin-inline: auto; }
+:root .card-image img { width: auto; max-width: 100%; margin-inline: auto; }
+:root .company-images { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+:root .company-images img { width: auto; max-width: 100%; height: auto; }
+.source-orientation { padding: clamp(20px, 4vw, 48px); border-left: 3px solid #196559; background: #edf2ef; margin: 24px 0; }
+.source-orientation p { max-width: 65ch; }
+.source-orientation a { display: inline-block; padding: 10px 0; margin-right: 18px; text-underline-offset: 5px; }
