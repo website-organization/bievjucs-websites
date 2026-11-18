@@ -1,0 +1,107 @@
+.panorama {
+  min-width: 0;
+  max-width: 100%;
+  color: inherit;
+}
+
+.panorama-view {
+  width: 100%;
+  height: clamp(260px, 55vw, 540px);
+  min-height: 260px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #10212b;
+}
+
+.panorama-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.panorama-navigation button,
+.panorama-navigation a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  border: 1px solid currentcolor;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.panorama-information {
+  max-width: min(34rem, calc(100vw - 48px));
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  border: 1px solid #123c4b;
+  border-radius: 16px;
+  padding: 24px;
+  color: #10212b;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.panorama-information::backdrop {
+  background: #10212bb3;
+}
+
+.panorama-information button {
+  min-height: 44px;
+  padding: 8px 16px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.panorama-navigation button[aria-pressed="true"] {
+  background: #123c4b;
+  color: #fff;
+}
+
+.panorama-navigation :focus-visible {
+  outline: 3px solid #d28d24;
+  outline-offset: 3px;
+}
+
+.panorama-view .pnlm-tooltip span {
+  width: max-content;
+  max-width: min(200px, 80vw);
+  margin-left: 0;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  transform: translateX(-50%);
+}
+
+.panorama-view .pnlm-tooltip:focus-visible span {
+  visibility: visible;
+}
+
+.panorama-status {
+  margin: 8px 0;
+  font-size: 0.9em;
+}
+
+.panorama:fullscreen {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  padding: 12px;
+  box-sizing: border-box;
+  background: #fff;
+  color: #10212b;
+}
+
+.panorama:fullscreen .panorama-view {
+  flex: 1;
+  height: auto;
+  border-radius: 0;
+}

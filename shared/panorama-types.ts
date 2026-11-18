@@ -1,0 +1,72 @@
+export interface PanoramaCamera {
+  pan: number;
+  tilt: number;
+  fov: number;
+}
+
+export interface PanoramaHotspot {
+  pan: number;
+  tilt: number;
+  scene: string | null;
+  attributes: Record<string, string>;
+}
+
+export interface PanoramaScene {
+  url: string;
+  label: string;
+  faces: [string, string, string, string, string, string];
+  camera: { start: PanoramaCamera; min: PanoramaCamera; max: PanoramaCamera };
+  fov_mode?: number;
+  control: Record<string, string>;
+  autorotate: Record<string, string>;
+  hotspots: PanoramaHotspot[];
+}
+
+export interface PanoramaTour {
+  initial: string;
+  scenes: PanoramaScene[];
+  navigation: { label: string; scene: string | null; url: string | null }[];
+}
+
+export interface PanoramaMessages {
+  label: string;
+  navigation: string;
+  zoomIn: string;
+  zoomOut: string;
+  fullscreen: string;
+  loading: string;
+  error: string;
+  close: string;
+}
+
+export interface PanoramaInformation {
+  label: string;
+  content: HTMLElement;
+}
+
+export interface PanoramaViewer {
+  getScene(): string;
+  getYaw(): number;
+  getPitch(): number;
+  getHfov(): number;
+  setYaw(value: number, animated?: boolean): PanoramaViewer;
+  setPitch(value: number, animated?: boolean): PanoramaViewer;
+  setHfov(value: number, animated?: boolean): PanoramaViewer;
+  setHfovBounds(bounds: [number, number]): PanoramaViewer;
+  addScene(scene: string, configuration: Record<string, unknown>): PanoramaViewer;
+  loadScene(scene: string): PanoramaViewer;
+  toggleFullscreen(): PanoramaViewer;
+  resize(): PanoramaViewer;
+  destroy(): void;
+  on(event: string, callback: () => void): PanoramaViewer;
+}
+
+export interface PanoramaApi {
+  viewer(element: HTMLElement, configuration: Record<string, unknown>): PanoramaViewer;
+}
+
+declare global {
+  interface Window {
+    pannellum: PanoramaApi;
+  }
+}
