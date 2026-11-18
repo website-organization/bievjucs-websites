@@ -71,6 +71,19 @@
   outline-offset: 3px;
 }
 
+.panorama-view .pnlm-tooltip span {
+  width: max-content;
+  max-width: min(200px, 80vw);
+  margin-left: 0;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  transform: translateX(-50%);
+}
+
+.panorama-view .pnlm-tooltip:focus-visible span {
+  visibility: visible;
+}
+
 .panorama-status {
   margin: 8px 0;
   font-size: 0.9em;

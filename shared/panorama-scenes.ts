@@ -1,4 +1,5 @@
 import type { PanoramaScene } from "./panorama-types";
+import { panoramaHotspot } from "./panorama-hotspots";
 
 export function panoramaYaw(pan: number): number {
   return ((((180 - pan) % 360) + 360) % 360) - 180;
@@ -43,12 +44,13 @@ export function panoramaScene(scene: PanoramaScene, width: number, height: numbe
     doubleClickZoom: false,
     hotSpots: scene.hotspots
       .filter((hotspot) => hotspot.scene !== null)
-      .map((hotspot) => ({
+      .map((hotspot, index) => ({
         type: "scene",
         sceneId: hotspot.scene,
         text: hotspot.attributes.title ?? "",
         yaw: panoramaYaw(hotspot.pan),
         pitch: hotspot.tilt,
+        createTooltipFunc: (element: HTMLElement) => panoramaHotspot(element, index, hotspot.attributes.title ?? ""),
       })),
   };
 }

@@ -20,8 +20,12 @@ export function bindPanorama(
 ): void {
   let width = view.clientWidth;
   let height = view.clientHeight;
+  let previous = "";
   const update = (): void => {
     const scene = tour.scenes.find((entry) => entry.url === viewer.getScene());
+    const identity = [viewer.getScene(), viewer.getYaw().toFixed(3), viewer.getPitch().toFixed(3), viewer.getHfov().toFixed(3), width, height].join();
+    if (identity === previous) return;
+    previous = identity;
     container.dataset.panoramaScene = viewer.getScene();
     container.dataset.panoramaYaw = viewer.getYaw().toFixed(3);
     container.dataset.panoramaPitch = viewer.getPitch().toFixed(3);
@@ -58,8 +62,15 @@ export function bindPanorama(
     update();
   });
   observer.observe(view);
+  let animation = 0;
+  const observeCamera = (): void => {
+    update();
+    animation = requestAnimationFrame(observeCamera);
+  };
+  animation = requestAnimationFrame(observeCamera);
   const destroy = viewer.destroy.bind(viewer);
   viewer.destroy = () => {
+    cancelAnimationFrame(animation);
     observer.disconnect();
     destroy();
   };
