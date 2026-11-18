@@ -1,0 +1,10 @@
+.sensor-copy h2 { margin-top: 32px; }
+.sensor-options h2 { margin-top: 0; }
+.sensor-drawing img { max-height: 420px; object-fit: contain; }
+.sensor-drawing a, .detail-links a { min-width: 0; overflow-wrap: anywhere; }
+.back-link { display: inline-block; margin-bottom: 20px; text-decoration: underline; }
+@media (max-width: 640px) {
+  .inner-page #topmenu_container { display: flex; }
+  .inner-page .header { flex-wrap: wrap; }
+  .inner-page .head-nav { align-items: flex-start; width: 100%; }
+}

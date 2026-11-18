@@ -1,0 +1,3 @@
+.product-grid article, .product-subnav a, .product-sidebar a { min-width: 0; overflow-wrap: anywhere; }
+.product-grid .product-image { margin-bottom: 6px; }
+.product-grid h2 { margin-top: 16px; }

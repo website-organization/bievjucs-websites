@@ -1,0 +1,13 @@
+.product-sidebar a[aria-current="page"], .product-subnav a[aria-current="page"] { color: #196559; font-weight: 700; }
+.product-grid h2 { color: #196559; margin-bottom: 10px; }
+.product-grid p { margin: 0 0 22px; font-size: 14px; }
+.product-grid .btn-details { margin-top: auto; }
+.footer-mobile { display: none; }
+@media (max-width: 640px) {
+  .footer-desktop { display: none; }
+  .footer-mobile { display: block; }
+}
+@media (max-width: 400px) {
+  .header { gap: 12px; }
+  .header .logo { min-width: 0; flex: 1; }
+}

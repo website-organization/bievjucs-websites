@@ -1,0 +1,19 @@
+.detail-subnav a, .detail-sidebar a, .detail-links a { min-width: 0; overflow-wrap: anywhere; }
+.detail-sidebar a[aria-current="page"] { color: #196559; font-weight: 700; }
+.detail-product ul { padding-left: 20px; margin-top: 0; }
+.detail-product li { margin-bottom: 12px; }
+.detail-links .btn_details { display: flex; align-items: center; gap: 12px; }
+.btn_details img { width: 38px; flex: 0 0 38px; }
+.back-link { display: inline-block; margin-bottom: 20px; text-decoration: underline; }
+.footer-mobile { display: none; }
+@media (max-width: 640px) {
+  .footer-desktop { display: none; }
+  .footer-mobile { display: block; }
+  .inner-page #topmenu_container { display: flex; }
+  .inner-page .header { flex-wrap: wrap; }
+  .inner-page .head-nav { align-items: flex-start; width: 100%; }
+}
+@media (max-width: 400px) {
+  .header { gap: 12px; }
+  .header .logo { min-width: 0; flex: 1; }
+}

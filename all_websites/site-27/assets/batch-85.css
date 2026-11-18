@@ -1,0 +1,8 @@
+.product-subnav a, .product-sidebar a, .company-story { min-width: 0; overflow-wrap: anywhere; }
+.company-banner { object-fit: contain; }
+.product-grid h2 { color: #196559; }
+.footer-mobile { display: none; }
+@media (max-width: 640px) {
+  .footer-desktop { display: none; }
+  .footer-mobile { display: block; }
+}

@@ -1,0 +1,11 @@
+.header > *, .network-copy, .contact-grid > *, .section-sidebar { min-width: 0; }
+#nav_main_container { justify-content: flex-start; gap: 0 8px; }
+#nav_main_container > a { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.network-copy, .section-sidebar a { overflow-wrap: anywhere; }
+.section-sidebar a[aria-current="page"] { color: #196559; font-weight: 700; }
+@media (max-width: 640px) {
+  .header { flex-wrap: wrap; }
+  .head-nav { width: 100%; align-items: flex-start; }
+  .inner-page #topmenu_container { display: flex; }
+  #langmenu_fluid_dropdown { left: 0; right: auto; }
+}

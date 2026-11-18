@@ -1,0 +1,121 @@
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+}
+.contact-grid > *,
+.contact-form {
+  min-width: 0;
+}
+.contact-grid h2,
+.download-list h2 {
+  color: #196559;
+  font-size: 21px;
+  font-weight: 400;
+}
+.contact-form {
+  display: grid;
+  gap: 12px;
+  padding: 24px;
+  background: #edf1ef;
+}
+.contact-form label {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.contact-form :is(input, button:where([type="submit"]))[type="text"],
+.contact-form textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #a6b8ae;
+  font: inherit;
+}
+.contact-form textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+.contact-form :is(input, button:where([type="submit"])):focus,
+.contact-form textarea:focus {
+  outline: 2px solid #196559;
+}
+.contact-form :is(input, button:where([type="submit"]))[type="submit"] {
+  justify-self: start;
+  padding: 11px 30px;
+  background: #196559;
+  color: white;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.contact-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 25px;
+  padding-block: 14px;
+  font-size: 13px;
+}
+.contact-sidebar {
+  margin-bottom: 28px;
+}
+.contact-sidebar a {
+  display: inline-block;
+  margin: 0 24px 10px 0;
+}
+.download-list {
+  display: grid;
+  gap: 12px;
+}
+.download-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.download-row {
+  padding: 16px;
+  border-bottom: 1px solid #d6dfda;
+}
+.download-row > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.download-row a,
+.document-links a {
+  color: #196559;
+  text-decoration: underline;
+}
+.download-row:nth-child(even) {
+  background: #f1f4f2;
+}
+.document-links {
+  display: grid;
+  gap: 15px;
+  margin-block: 25px;
+}
+.catalogues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+.catalogues img {
+  max-height: 180px;
+  width: auto;
+}
+@media (max-width: 640px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 25px;
+  }
+  .contact-form {
+    padding: 16px;
+  }
+  .download-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 12px;
+  }
+  .download-row strong {
+    grid-column: 1 / -1;
+  }
+}

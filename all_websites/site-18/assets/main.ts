@@ -1,5 +1,10 @@
 import { setupMap } from "./map";
 
+const practiceImage = new URL("./praxis.jpg", import.meta.url).href;
+const medicalCenterImage = new URL("./aerztehaus.png", import.meta.url).href;
+const germanFlag = new URL("./de.gif", import.meta.url).href;
+const englishFlag = new URL("./uk.gif", import.meta.url).href;
+
 const inPages = location.pathname.includes("/pages/");
 const base = inPages ? "../" : "./";
 const page = document.body.dataset.page;
@@ -23,7 +28,7 @@ if (header)
   <a class="skip" href="#skipNavigation7">Navigation überspringen</a>
   <div class="header-top">
     <a class="brand" href="${base}index.html">
-      <img id="logo_rheumapraxis" src="${base}assets/praxis.jpg" alt="Rheumapraxis Mönchengladbach" />
+      <img id="logo_rheumapraxis" src="${practiceImage}" alt="Rheumapraxis Mönchengladbach" />
     </a>
     <div class="identity">
       <div id="doktor">Dr. Markus Vollmer</div>
@@ -35,10 +40,10 @@ if (header)
       <div id="termine_mail"><a href="mailto:info@rheumapraxis-mg.de">info@rheumapraxis-mg.de</a></div>
     </div>
     <div class="header-end">
-      <img id="logo_aerztehaus" src="${base}assets/aerztehaus.png" alt="Ärztehaus Mönchengladbach" />
+      <img id="logo_aerztehaus" src="${medicalCenterImage}" alt="Ärztehaus Mönchengladbach" />
       <div id="flaggen">
-        <img src="${base}assets/de.gif" alt="Deutsch" />
-        <img src="${base}assets/uk.gif" alt="English" />
+        <img src="${germanFlag}" alt="Deutsch" />
+        <img src="${englishFlag}" alt="English" />
       </div>
     </div>
   </div>

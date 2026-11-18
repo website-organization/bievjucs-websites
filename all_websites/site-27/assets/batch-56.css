@@ -1,0 +1,14 @@
+.sensor-options h2 { margin-top: 0; }
+.sensor-drawing img { max-height: 420px; object-fit: contain; }
+.back-link { display: inline-block; margin-bottom: 20px; text-decoration: underline; }
+.contact-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.contact-form fieldset label { display: inline; margin-right: 16px; }
+.contact-form h3 { margin-bottom: 0; color: #196559; font-weight: 400; }
+.contact-form p { margin: 0; }
+.contact-form .security-code { width: auto; max-width: 100%; }
+.sensor-drawing a, .detail-links a, .contact-grid a { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .inner-page #topmenu_container { display: flex; }
+  .inner-page .header { flex-wrap: wrap; }
+  .inner-page .head-nav { align-items: flex-start; width: 100%; }
+}
