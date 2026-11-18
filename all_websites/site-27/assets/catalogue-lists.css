@@ -1,0 +1,7 @@
+.product-grid article > a, .product-grid h2, .product-grid p { min-width: 0; overflow-wrap: anywhere; }
+.product-grid .product-image { margin-bottom: 6px; }
+.product-grid article { gap: 4px; }
+@media (max-width: 400px) {
+  .product-grid article { padding: 15px; }
+  .product-subnav a, .product-sidebar a { max-width: 100%; }
+}

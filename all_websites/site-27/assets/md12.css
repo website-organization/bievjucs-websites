@@ -1,0 +1,4 @@
+.detail-product > *, .header > * { min-width: 0; }
+.detail-subnav a, .detail-sidebar a, .detail-links a { overflow-wrap: anywhere; }
+#nav_main_container > a { min-width: 0; max-width: 100%; }
+.detail-sidebar a[aria-current="page"] { color: #196559; font-weight: 700; }

@@ -1,0 +1,7 @@
+.product-grid article, .product-subnav a, .product-sidebar a { min-width: 0; overflow-wrap: anywhere; }
+.product-grid .product-image { margin-bottom: 6px; }
+.product-grid h2 { margin-top: 16px; }
+.safety-copy { min-width: 0; overflow-wrap: anywhere; }
+.safety-copy h2 { color: #196559; font-size: 21px; font-weight: 400; margin-top: 28px; }
+.safety-copy p { margin-block: 0 20px; }
+.safety-warning { margin-bottom: 28px; }

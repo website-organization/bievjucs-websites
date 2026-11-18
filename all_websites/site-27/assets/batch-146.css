@@ -1,0 +1,5 @@
+.detail-product ul { padding-left: 20px; margin-top: 0; }
+.detail-product li { margin-bottom: 12px; }
+.detail-gallery > *, .detail-product figure, .detail-links { min-width: 0; }
+#nav_main_container > a { min-width: 0; max-width: 100%; }
+.detail-sidebar a[aria-current="page"] { color: #196559; font-weight: 700; }

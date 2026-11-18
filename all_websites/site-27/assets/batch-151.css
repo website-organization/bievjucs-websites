@@ -1,0 +1,6 @@
+.detail-product > *, .detail-gallery > *, .header > * { min-width: 0; }
+.detail-links a, .detail-sidebar a, .detail-subnav a { overflow-wrap: anywhere; }
+.detail-product ul { padding-left: 20px; margin-top: 0; }
+.detail-product li { margin-bottom: 12px; }
+#nav_main_container > a { min-width: 0; max-width: 100%; }
+.detail-product figure img { max-height: 440px; object-fit: contain; margin-inline: auto; }

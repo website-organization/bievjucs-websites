@@ -1,0 +1,9 @@
+.header .logo, .header .head-nav, .legal-copy { min-width: 0; }
+.contact-subnav a, .contact-sidebar a { overflow-wrap: anywhere; }
+.contact-subnav a[aria-current="page"], .contact-sidebar a[aria-current="page"] { color: #196559; font-weight: 700; }
+@media (max-width: 640px) {
+  .header { flex-wrap: wrap; }
+  .head-nav { width: 100%; align-items: flex-start; }
+  #topmenu_container, .inner-page #topmenu_container { display: flex; }
+  #langmenu_fluid_dropdown { left: 0; right: auto; }
+}

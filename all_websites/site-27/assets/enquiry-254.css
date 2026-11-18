@@ -1,0 +1,10 @@
+.header > *, .contact-grid > *, fieldset { min-width: 0; }
+.contact-form textarea { max-width: 100%; }
+#nav_main_container > a { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.contact-grid, .contact-subnav, .contact-sidebar { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  #nav_main_row { display: block; }
+  #nav_main_container { justify-content: flex-start; }
+  #nav_main_container > a { flex: 1 1 120px; }
+  #fmenu0_container { display: none; }
+}

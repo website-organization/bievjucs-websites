@@ -1,0 +1,19 @@
+.header > *, .contact-grid > *, fieldset { min-width: 0; }
+#nav_main_container { justify-content: flex-start; gap: 0 8px; }
+#nav_main_container > a { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.contact-form fieldset { border: 0; margin: 0; padding: 0; }
+.contact-form fieldset label { display: inline; margin-right: 16px; }
+.contact-form h3 { color: #196559; font-weight: 400; margin-bottom: 0; }
+.contact-form p { margin: 0; }
+.contact-form .security-code { width: auto; max-width: 100%; }
+.contact-map { padding: 24px; background: #edf1ef; border: 1px solid #d6dfda; }
+.contact-grid a, .contact-subnav a, .contact-sidebar a { overflow-wrap: anywhere; }
+.footer-mobile { display: none; }
+@media (max-width: 640px) {
+  .header { flex-wrap: wrap; }
+  .head-nav { width: 100%; align-items: flex-start; }
+  .inner-page #topmenu_container { display: flex; }
+  #langmenu_fluid_dropdown { left: 0; right: auto; }
+  .footer-desktop { display: none; }
+  .footer-mobile { display: block; }
+}

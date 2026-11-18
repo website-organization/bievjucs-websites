@@ -1,0 +1,10 @@
+.legal-copy { min-width: 0; overflow-wrap: anywhere; }
+.legal-copy h1 { overflow-wrap: anywhere; }
+.contact-subnav a[aria-current="page"], .contact-sidebar a[aria-current="page"] { color: #196559; font-weight: 700; }
+.legal-copy h2 { line-height: 1.4; }
+@media (max-width: 640px) {
+  .header { flex-wrap: wrap; }
+  .head-nav { width: 100%; align-items: flex-start; }
+  .inner-page #topmenu_container { display: flex; }
+  #langmenu_fluid_dropdown { left: 0; right: auto; }
+}

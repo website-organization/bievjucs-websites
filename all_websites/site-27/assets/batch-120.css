@@ -1,0 +1,13 @@
+.header .logo, .header .head-nav, .company-story, .product-grid article { min-width: 0; }
+.product-subnav a, .product-sidebar a { min-width: 0; overflow-wrap: anywhere; }
+.company-banner { object-fit: contain; }
+.product-grid h2 { color: #196559; }
+.footer-mobile { display: none; }
+@media (max-width: 640px) {
+  .header { flex-wrap: wrap; }
+  .head-nav { width: 100%; align-items: flex-start; }
+  .inner-page #topmenu_container { display: flex; }
+  #langmenu_fluid_dropdown { left: 0; right: auto; }
+  .footer-desktop { display: none; }
+  .footer-mobile { display: block; }
+}

@@ -1,0 +1,10 @@
+.sensor-grid p { margin-top: 0; }
+.sensor-grid .btn-details { margin-top: auto; }
+.section-copy, .section-subnav a, .section-sidebar a { min-width: 0; overflow-wrap: anywhere; }
+.feature-grid h2 { grid-column: 1 / -1; }
+.feature-grid p { margin: 0; }
+.footer-mobile { display: none; }
+@media (max-width: 640px) {
+  .footer-desktop { display: none; }
+  .footer-mobile { display: block; }
+}
