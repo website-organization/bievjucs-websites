@@ -105,11 +105,11 @@ dd { margin: 3px 0 0; font-size: 16px; }
 }
 @media (max-width: 750px) {
   #wrapper { padding: 0 22px; }
-  .header-top { flex-wrap: wrap; padding: 25px 0; gap: 17px; }
+  .header-top { display: grid; grid-template-columns: 75px minmax(0, 1fr) 60px; padding: 25px 0; gap: 17px; }
   .brand { width: 75px; }
-  .identity { flex-basis: calc(100% - 110px); }
+  .identity { grid-column: 2 / 4; }
   #doktor { font-size: 23px; }
-  .contact { flex: 1; max-width: none; font-size: 11px; }
+  .contact { grid-column: 1 / 3; max-width: none; font-size: 11px; }
   .header-end { width: 60px; margin: 0; display: flex; align-items: center; gap: 10px; }
   #logo_aerztehaus { width: 30px; }
   #flaggen { flex-direction: column; margin: 0; }
