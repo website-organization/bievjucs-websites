@@ -2,6 +2,9 @@
   "name": "bievjucs-websites",
   "private": true,
   "type": "module",
+  "dependencies": {
+    "pannellum": "2.5.7"
+  },
   "devDependencies": {
     "@eslint/js": "9.39.1",
     "@types/node": "22.19.1",

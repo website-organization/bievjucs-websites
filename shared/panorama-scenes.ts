@@ -1,0 +1,54 @@
+import type { PanoramaScene } from "./panorama-types";
+
+export function panoramaYaw(pan: number): number {
+  return ((((180 - pan) % 360) + 360) % 360) - 180;
+}
+
+function fovScale(mode: number, width: number, height: number): number {
+  if (mode === 1) return 1;
+  if (mode === 2) return width / Math.hypot(width, height);
+  if (mode === 3) return Math.min(width / height, 4 / 3);
+  return width / height;
+}
+
+export function horizontalFov(fov: number, mode: number, width: number, height: number): number {
+  return (360 / Math.PI) * Math.atan(fovScale(mode, width, height) * Math.tan((fov * Math.PI) / 360));
+}
+
+export function originalFov(hfov: number, mode: number, width: number, height: number): number {
+  return (360 / Math.PI) * Math.atan(Math.tan((hfov * Math.PI) / 360) / fovScale(mode, width, height));
+}
+
+export function panoramaScene(scene: PanoramaScene, width: number, height: number): Record<string, unknown> {
+  const { start, min, max } = scene.camera;
+  const limited = max.pan - min.pan < 360;
+  return {
+    type: "cubemap",
+    title: scene.label,
+    cubeMap: scene.faces,
+    yaw: panoramaYaw(start.pan),
+    pitch: start.tilt,
+    hfov: horizontalFov(start.fov, scene.fov_mode ?? 0, width, height),
+    minYaw: limited ? -max.pan : -180,
+    maxYaw: limited ? -min.pan : 180,
+    minPitch: min.tilt,
+    maxPitch: max.tilt,
+    minHfov: horizontalFov(min.fov, scene.fov_mode ?? 0, width, height),
+    maxHfov: horizontalFov(max.fov, scene.fov_mode ?? 0, width, height),
+    draggable: scene.control.lockedmouse !== "1",
+    disableKeyboardCtrl: scene.control.lockedkeyboard === "1",
+    mouseZoom: scene.control.lockedwheel !== "1",
+    keyboardZoom: scene.control.lockedkeyboard !== "1",
+    autoRotate: scene.autorotate.startloaded === "1" ? Number(scene.autorotate.speed) : false,
+    doubleClickZoom: false,
+    hotSpots: scene.hotspots
+      .filter((hotspot) => hotspot.scene !== null)
+      .map((hotspot) => ({
+        type: "scene",
+        sceneId: hotspot.scene,
+        text: hotspot.attributes.title ?? "",
+        yaw: panoramaYaw(hotspot.pan),
+        pitch: hotspot.tilt,
+      })),
+  };
+}
