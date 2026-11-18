@@ -32,6 +32,7 @@ def main():
             ".ogg",
             ".wav",
             ".mp3",
+            ".pdf",
         }:
             continue
         lines = path.read_text().splitlines()
