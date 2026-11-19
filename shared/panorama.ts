@@ -5,6 +5,7 @@ import { panoramaScene } from "./panorama-scenes";
 import { bindPanorama, changePanoramaZoom } from "./panorama-runtime";
 import { panoramaInformation } from "./panorama-information";
 import { fitPanoramaFrame } from "./panorama-frame";
+import { fitStandalonePanorama } from "./panorama-standalone";
 import type { PanoramaInformation, PanoramaMessages, PanoramaTour, PanoramaViewer } from "./panorama-types";
 
 export function mountPanorama(
@@ -34,24 +35,8 @@ export function mountPanorama(
   status.setAttribute("aria-live", "polite");
   status.textContent = messages.loading;
   container.classList.add("panorama");
+  const disposeStandalone = fitStandalonePanorama(container);
   container.append(view, navigation, status);
-  const viewer = api.viewer(view, {
-    default: {
-      firstScene: tour.initial,
-      autoLoad: true,
-      showControls: false,
-      escapeHTML: true,
-      strings: { loadingLabel: messages.loading, loadButtonLabel: messages.loading },
-    },
-    scenes: Object.fromEntries(tour.scenes.map((scene) => [scene.url, panoramaScene(scene, view.clientWidth, view.clientHeight)])),
-  });
-  viewer.toggleFullscreen = () => {
-    const action = document.fullscreenElement === container ? document.exitFullscreen() : container.requestFullscreen();
-    void action.catch(() => {
-      status.textContent = messages.error;
-    });
-    return viewer;
-  };
   const button = (label: string, action: () => void): HTMLButtonElement => {
     const element = document.createElement("button");
     element.type = "button";
@@ -79,11 +64,29 @@ export function mountPanorama(
   button(messages.zoomIn, () => changePanoramaZoom(viewer, view, tour, -10)).dataset.panoramaAction = "zoom-in";
   button(messages.zoomOut, () => changePanoramaZoom(viewer, view, tour, 10)).dataset.panoramaAction = "zoom-out";
   button(messages.fullscreen, () => viewer.toggleFullscreen()).dataset.panoramaAction = "fullscreen";
-  bindPanorama(container, view, navigation, status, viewer, tour, messages);
   const disposeInformation = information ? panoramaInformation(container, navigation, information, messages) : undefined;
+  const viewer = api.viewer(view, {
+    default: {
+      firstScene: tour.initial,
+      autoLoad: true,
+      showControls: false,
+      escapeHTML: true,
+      strings: { loadingLabel: messages.loading, loadButtonLabel: messages.loading },
+    },
+    scenes: Object.fromEntries(tour.scenes.map((scene) => [scene.url, panoramaScene(scene, view.clientWidth, view.clientHeight)])),
+  });
+  viewer.toggleFullscreen = () => {
+    const action = document.fullscreenElement === container ? document.exitFullscreen() : container.requestFullscreen();
+    void action.catch(() => {
+      status.textContent = messages.error;
+    });
+    return viewer;
+  };
+  bindPanorama(container, view, navigation, status, viewer, tour, messages);
   const disposeFrame = fitPanoramaFrame(container);
   const destroy = viewer.destroy.bind(viewer);
   viewer.destroy = () => {
+    disposeStandalone();
     disposeFrame();
     disposeInformation?.();
     destroy();

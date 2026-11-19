@@ -20,8 +20,13 @@ export function bindPanorama(
 ): void {
   let width = view.clientWidth;
   let height = view.clientHeight;
+  const initial = tour.scenes.find((entry) => entry.url === viewer.getScene());
+  if (!initial) throw new Error("Panorama besitzt keine eindeutige aktive Originalszene");
+  let fov = initial.camera.start.fov;
+  let resizing = false;
   let previous = "";
   const update = (): void => {
+    if (resizing || view.clientWidth !== width || view.clientHeight !== height) return;
     const scene = tour.scenes.find((entry) => entry.url === viewer.getScene());
     const identity = [viewer.getScene(), viewer.getYaw().toFixed(3), viewer.getPitch().toFixed(3), viewer.getHfov().toFixed(3), width, height].join();
     if (identity === previous) return;
@@ -29,13 +34,15 @@ export function bindPanorama(
     container.dataset.panoramaScene = viewer.getScene();
     container.dataset.panoramaYaw = viewer.getYaw().toFixed(3);
     container.dataset.panoramaPitch = viewer.getPitch().toFixed(3);
-    container.dataset.panoramaFov = originalFov(viewer.getHfov(), scene?.fov_mode ?? 0, width, height).toFixed(3);
+    fov = originalFov(viewer.getHfov(), scene?.fov_mode ?? 0, width, height);
+    container.dataset.panoramaFov = fov.toFixed(3);
     for (const item of navigation.querySelectorAll<HTMLButtonElement>("[data-panorama-scene]")) {
       item.setAttribute("aria-pressed", String(item.dataset.panoramaScene === viewer.getScene()));
     }
   };
   for (const event of ["scenechange", "zoomchange", "animatefinished", "mousedown", "mouseup", "touchend"]) viewer.on(event, update);
   viewer.on("scenechange", () => {
+    fov = tour.scenes.find((entry) => entry.url === viewer.getScene())?.camera.start.fov ?? fov;
     container.dataset.panoramaReady = "false";
     status.textContent = messages.loading;
   });
@@ -52,13 +59,14 @@ export function bindPanorama(
     const scene = tour.scenes.find((entry) => entry.url === viewer.getScene());
     if (!scene || view.clientWidth <= 0 || view.clientHeight <= 0) return;
     const mode = scene.fov_mode ?? 0;
-    const fov = originalFov(viewer.getHfov(), mode, width, height);
+    resizing = true;
     width = view.clientWidth;
     height = view.clientHeight;
     for (const entry of tour.scenes) viewer.addScene(entry.url, panoramaScene(entry, width, height));
     viewer.resize();
     viewer.setHfovBounds([horizontalFov(scene.camera.min.fov, mode, width, height), horizontalFov(scene.camera.max.fov, mode, width, height)]);
     viewer.setHfov(horizontalFov(fov, mode, width, height), false);
+    resizing = false;
     update();
   });
   observer.observe(view);
