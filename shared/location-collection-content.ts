@@ -59,10 +59,11 @@ export function collectionContent(content: LocationContent[], materialize = true
   return fragment;
 }
 
-export function collectionButton(label: string, action: () => void, parent: HTMLElement): HTMLButtonElement {
+export function collectionButton(label: string, action: () => void, parent: HTMLElement, identifier?: string): HTMLButtonElement {
   const button = document.createElement("button");
   button.type = "button";
   button.textContent = label;
+  if (identifier) button.dataset.collectionAction = identifier;
   button.addEventListener("click", action);
   parent.append(button);
   return button;

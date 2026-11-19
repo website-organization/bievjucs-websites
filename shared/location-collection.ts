@@ -1,4 +1,6 @@
-import { collectionButton, collectionContent } from "./location-collection-content";
+import { collectionButton } from "./location-collection-content";
+import { collectionDetail } from "./location-collection-detail";
+import { collectionFallbackMessage } from "./location-collection-feedback";
 import { mountCollectionEngine } from "./location-collection-engine";
 import { collectionMessages } from "./location-collection-localization";
 import { mountCollectionTools } from "./location-collection-tools";
@@ -58,29 +60,10 @@ export function mountLocationCollection(container: HTMLElement, data: LocationCo
   const buttons = new Map<string, HTMLButtonElement>();
   let runtime: CollectionRuntime | undefined, removeTools: (() => void) | undefined;
   const choose = (entry: CollectionLocation): void => {
-    const title = document.createElement("h3");
-    title.textContent = entry.name;
-    const close = document.createElement("div");
-    close.className = "collection-detail-heading";
-    close.append(title);
-    collectionButton(
-      messages.close,
-      () => {
-        detail.hidden = true;
-        buttons.get(entry.id)?.focus();
-      },
-      close,
-    );
-    const directions = document.createElement("a"),
-      address = new URL("https://www.google.com/maps/dir/");
-    address.searchParams.set("api", "1");
-    address.searchParams.set("destination", String(entry.latitude) + "," + String(entry.longitude));
-    directions.href = address.href;
-    directions.textContent = messages.directions;
-    directions.rel = "noopener noreferrer";
-    directions.target = "_blank";
-    detail.replaceChildren(close, collectionContent(entry.content), directions);
-    detail.hidden = false;
+    collectionDetail(detail, entry, messages, () => {
+      detail.hidden = true;
+      buttons.get(entry.id)?.focus();
+    });
     for (const [id, button] of buttons) button.setAttribute("aria-pressed", String(id === entry.id));
     runtime?.select(entry);
     detail.focus({ preventScroll: true });
@@ -89,6 +72,7 @@ export function mountLocationCollection(container: HTMLElement, data: LocationCo
   for (const entry of data.locations) {
     const item = document.createElement("li");
     const button = collectionButton(entry.name, () => choose(entry), item);
+    button.dataset.collectionLocation = entry.id;
     button.setAttribute("aria-pressed", "false");
     buttons.set(entry.id, button);
     list.append(item);
@@ -107,9 +91,20 @@ export function mountLocationCollection(container: HTMLElement, data: LocationCo
       if (runtime) return;
       canvas.hidden = toolbar.hidden = false;
       try {
-        runtime = mountCollectionEngine(canvas, credits, background, data, choose, () => {
-          status.textContent = messages.mapError;
-        });
+        const fallback = collectionFallbackMessage(data.language);
+        runtime = mountCollectionEngine(
+          canvas,
+          credits,
+          background,
+          data,
+          choose,
+          (recovered, name) => {
+            status.textContent = (recovered ? fallback : messages.mapError) + " (" + name + ")";
+          },
+          () => {
+            if ([messages.mapError, fallback].some((message) => status.textContent?.startsWith(message))) status.textContent = "";
+          },
+        );
         removeTools = mountCollectionTools(container, toolbar, status, runtime, data, messages);
         placeholder.hidden = true;
       } catch (error) {
@@ -121,6 +116,7 @@ export function mountLocationCollection(container: HTMLElement, data: LocationCo
       }
     },
     placeholder,
+    "load",
   );
   stage.append(placeholder, toolbar, canvas, credits, detail);
   layout.append(locations, stage);

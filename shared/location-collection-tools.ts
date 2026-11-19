@@ -14,7 +14,7 @@ export function mountCollectionTools(
 ): () => void {
   const { map } = runtime;
   const removeSearch = mountCollectionSearch(toolbar, status, runtime, data, messages);
-  collectionButton(messages.showAll, () => map.fitBounds(collectionBounds(data), { padding: [24, 24], maxZoom: 12 }), toolbar);
+  collectionButton(messages.showAll, () => map.fitBounds(collectionBounds(data), { padding: [24, 24], maxZoom: 12 }), toolbar, "show-all");
   collectionButton(
     messages.fullscreen,
     () => {
@@ -24,6 +24,7 @@ export function mountCollectionTools(
       });
     },
     toolbar,
+    "fullscreen",
   );
   collectionButton(
     messages.locate,
@@ -32,6 +33,7 @@ export function mountCollectionTools(
       map.locate({ setView: true, maxZoom: 14, watch: false });
     },
     toolbar,
+    "locate",
   );
   const located = (): void => {
     status.textContent = "";
@@ -52,6 +54,7 @@ export function mountCollectionTools(
       container.classList.toggle("collection-measuring", measuring);
     },
     toolbar,
+    "measure",
   );
   measure.setAttribute("aria-pressed", "false");
   const addPoint = (event: LeafletMouseEvent): void => {
@@ -70,6 +73,7 @@ export function mountCollectionTools(
       status.textContent = "";
     },
     toolbar,
+    "clear-measurement",
   );
   return () => {
     removeSearch();

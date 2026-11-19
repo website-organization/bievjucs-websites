@@ -20,6 +20,7 @@ export interface CollectionBackground {
   name: string;
   template: string;
   maximumZoom: number;
+  minimumZoom: number;
   attribution: LocationContent[];
 }
 

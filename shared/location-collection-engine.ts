@@ -14,11 +14,18 @@ function backgroundTemplate(background: CollectionBackground): string {
   if (address.protocol !== "https:" || address.username || address.password || address.port || address.hash) {
     throw new Error("Kartenhintergrund benötigt eine öffentliche HTTPS-Adresse");
   }
-  if ([...address.searchParams.keys()].some((key) => /^(?:api[-_]?key|token|access_token|key)$/i.test(key))) {
+  if (
+    [...address.searchParams.keys()].some((key) =>
+      /^(?:apikey|token|accesstoken|key|appid|subscriptionkey|secret|clientsecret|signature)$/i.test(key.replace(/[-_]/g, "")),
+    )
+  ) {
     throw new Error("Kartenhintergrund darf keinen fremden API-Schlüssel verwenden");
   }
   if (!Number.isInteger(background.maximumZoom) || background.maximumZoom < 1 || background.maximumZoom > 22) {
     throw new Error("Kartenhintergrund besitzt keine begrenzte Zoomstufe");
+  }
+  if (!Number.isInteger(background.minimumZoom) || background.minimumZoom < 0 || background.minimumZoom > background.maximumZoom) {
+    throw new Error("Kartenhintergrund besitzt keine gültige minimale Zoomstufe");
   }
   return background.template;
 }
@@ -33,7 +40,8 @@ export function mountCollectionEngine(
   background: HTMLSelectElement,
   data: LocationCollection,
   selected: (entry: CollectionLocation) => void,
-  failed: () => void,
+  failed: (recovered: boolean, name: string) => void,
+  started: () => void = () => undefined,
 ): CollectionRuntime {
   const templates = data.backgrounds.map(backgroundTemplate);
   for (const entry of data.backgrounds) collectionContent(entry.attribution, false);
@@ -46,9 +54,22 @@ export function mountCollectionEngine(
       const index = Number(background.value),
         entry = data.backgrounds[index];
       if (!entry) throw new Error("Unbekannter Kartenhintergrund");
+      started();
       active?.remove();
-      active = tileLayer(templates[index], { maxZoom: entry.maximumZoom });
-      active.on("tileerror", failed);
+      map.stop();
+      map.setMinZoom(entry.minimumZoom);
+      map.setMaxZoom(entry.maximumZoom);
+      map.setView(map.getCenter(), Math.max(entry.minimumZoom, Math.min(entry.maximumZoom, map.getZoom())), { animate: false });
+      active = tileLayer(templates[index], { minZoom: entry.minimumZoom, maxZoom: entry.maximumZoom, referrerPolicy: "origin" });
+      const layer = active;
+      layer.on("tileerror", () => {
+        if (active !== layer) return;
+        if (index !== 0) {
+          background.value = "0";
+          chooseBackground();
+          failed(true, entry.name);
+        } else failed(false, entry.name);
+      });
       active.addTo(map);
       credits.replaceChildren(collectionContent(entry.attribution));
       const library = document.createElement("a");
@@ -76,13 +97,17 @@ export function mountCollectionEngine(
         icon: divIcon({ className: "collection-marker-control", html: icon, iconSize: [44, 44], iconAnchor: [22, 22] }),
       }).addTo(map);
       point.getElement()?.setAttribute("aria-label", entry.name);
+      point.getElement()?.setAttribute("data-collection-marker", entry.id);
       point.on("click", () => selected(entry));
       markers.set(entry.id, point);
     }
     const resize = new ResizeObserver(() => map.invalidateSize({ pan: false }));
     resize.observe(element);
     const select = (location: CollectionLocation): void => {
-      for (const [id, point] of markers) point.getElement()?.classList.toggle("collection-marker-selected", id === location.id);
+      for (const [id, point] of markers) {
+        point.getElement()?.classList.toggle("collection-marker-selected", id === location.id);
+        point.setZIndexOffset(id === location.id ? 1000 : 0);
+      }
       map.panTo([location.latitude, location.longitude], { animate: !matchMedia("(prefers-reduced-motion: reduce)").matches });
     };
     return {
