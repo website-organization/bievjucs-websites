@@ -1,6 +1,6 @@
 import { collectionButton, collectionContent } from "./location-collection-content";
 import { mountCollectionEngine } from "./location-collection-engine";
-import { collectionMessages } from "./location-collection-messages";
+import { collectionMessages } from "./location-collection-localization";
 import { mountCollectionTools } from "./location-collection-tools";
 import type { CollectionLocation, CollectionRuntime, LocationCollection } from "./location-collection-types";
 import { validateCollection } from "./location-collection-validation";
@@ -84,6 +84,7 @@ export function mountLocationCollection(container: HTMLElement, data: LocationCo
     for (const [id, button] of buttons) button.setAttribute("aria-pressed", String(id === entry.id));
     runtime?.select(entry);
     detail.focus({ preventScroll: true });
+    detail.scrollIntoView({ block: "nearest" });
   };
   for (const entry of data.locations) {
     const item = document.createElement("li");

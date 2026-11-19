@@ -20,6 +20,6 @@ export function validateCollection(data: LocationCollection): void {
       throw new Error("Ungültige ursprüngliche Standortkoordinaten oder Markerfarbe");
     }
     identifiers.add(entry.id);
-    collectionContent(entry.content);
+    collectionContent(entry.content, false);
   }
 }

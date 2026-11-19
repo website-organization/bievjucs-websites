@@ -3,7 +3,7 @@ import type { Map as LeafletMap } from "leaflet";
 export type LocationContent =
   | { kind: "text"; text: string }
   | { kind: "image"; url: string; description: string; width: number; height: number }
-  | { kind: "element"; tag: string; children: LocationContent[]; href?: string };
+  | { kind: "element"; tag: string; children: LocationContent[]; href?: string; title?: string };
 
 export interface CollectionLocation {
   id: string;
@@ -35,6 +35,8 @@ export interface LocationCollection {
 }
 
 export type CollectionMessage =
+  | "zoomIn"
+  | "zoomOut"
   | "load"
   | "privacy"
   | "locations"

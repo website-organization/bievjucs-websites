@@ -20,6 +20,24 @@
 .collection-measuring .leaflet-container {
   cursor: crosshair;
 }
+.collection-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.5rem;
+  flex-basis: 100%;
+}
+.collection-search-results {
+  flex-basis: 100%;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.collection-search-results button {
+  width: 100%;
+  text-align: start;
+  margin-block: 0.25rem;
+}
 .location-collection:fullscreen {
   box-sizing: border-box;
   overflow: auto;
@@ -35,7 +53,7 @@
     max-height: 18rem;
   }
   .collection-canvas {
-    height: 24rem;
+    height: clamp(12rem, 50vw, 24rem);
   }
   .collection-placeholder {
     padding: 1rem;

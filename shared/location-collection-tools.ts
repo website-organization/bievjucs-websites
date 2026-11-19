@@ -1,6 +1,7 @@
 import { latLng, polyline, type LeafletMouseEvent } from "leaflet";
 import { collectionButton } from "./location-collection-content";
 import { collectionBounds } from "./location-collection-engine";
+import { mountCollectionSearch } from "./location-collection-search";
 import type { CollectionMessages, CollectionRuntime, LocationCollection } from "./location-collection-types";
 
 export function mountCollectionTools(
@@ -12,6 +13,7 @@ export function mountCollectionTools(
   messages: CollectionMessages,
 ): () => void {
   const { map } = runtime;
+  const removeSearch = mountCollectionSearch(toolbar, status, runtime, data, messages);
   collectionButton(messages.showAll, () => map.fitBounds(collectionBounds(data), { padding: [24, 24], maxZoom: 12 }), toolbar);
   collectionButton(
     messages.fullscreen,
@@ -70,6 +72,7 @@ export function mountCollectionTools(
     toolbar,
   );
   return () => {
+    removeSearch();
     map.stopLocate();
     map.off("locationfound", located);
     map.off("locationerror", unavailable);

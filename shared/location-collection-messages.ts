@@ -1,7 +1,9 @@
 import type { CollectionMessages } from "./location-collection-types";
 
-const messages: Record<string, CollectionMessages> = {
+export const collectionTranslations: Record<string, CollectionMessages> = {
   de: {
+    zoomIn: "Vergrößern",
+    zoomOut: "Verkleinern",
     load: "Interaktive Karte laden",
     privacy: "Die Karte lädt externe Kartendaten. Die Ortssuche übermittelt Ihre Suchanfrage an Photon.",
     locations: "Standorte",
@@ -29,6 +31,8 @@ const messages: Record<string, CollectionMessages> = {
     searchError: "Die Ortssuche ist gerade nicht verfügbar.",
   },
   en: {
+    zoomIn: "Zoom in",
+    zoomOut: "Zoom out",
     load: "Load interactive map",
     privacy: "The map loads external map data. Place searches send your query to Photon.",
     locations: "Locations",
@@ -56,6 +60,8 @@ const messages: Record<string, CollectionMessages> = {
     searchError: "Place search is currently unavailable.",
   },
   fr: {
+    zoomIn: "Agrandir",
+    zoomOut: "Réduire",
     load: "Charger la carte interactive",
     privacy: "La carte charge des données externes. Les recherches sont transmises à Photon.",
     locations: "Sites",
@@ -83,6 +89,8 @@ const messages: Record<string, CollectionMessages> = {
     searchError: "La recherche de lieux est indisponible.",
   },
   es: {
+    zoomIn: "Acercar",
+    zoomOut: "Alejar",
     load: "Cargar mapa interactivo",
     privacy: "El mapa carga datos externos. Las búsquedas de lugares se envían a Photon.",
     locations: "Ubicaciones",
@@ -110,6 +118,8 @@ const messages: Record<string, CollectionMessages> = {
     searchError: "La búsqueda de lugares no está disponible.",
   },
   ru: {
+    zoomIn: "Приблизить",
+    zoomOut: "Отдалить",
     load: "Загрузить интерактивную карту",
     privacy: "Карта загружает внешние данные. Поисковые запросы передаются в Photon.",
     locations: "Представительства",
@@ -137,9 +147,3 @@ const messages: Record<string, CollectionMessages> = {
     searchError: "Поиск мест сейчас недоступен.",
   },
 };
-
-export function collectionMessages(language: string): CollectionMessages {
-  const value = messages[language.toLowerCase().split("-")[0]];
-  if (!value) throw new Error("Die Originalsprache der Kartenbedienung wird noch nicht unterstützt");
-  return value;
-}

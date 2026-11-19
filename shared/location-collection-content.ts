@@ -16,7 +16,7 @@ export function locationAddress(value: string, image = false): string {
   return address.href;
 }
 
-export function collectionContent(content: LocationContent[]): DocumentFragment {
+export function collectionContent(content: LocationContent[], materialize = true): DocumentFragment {
   const fragment = document.createDocumentFragment();
   let count = 0;
   const append = (parent: Node, values: LocationContent[], depth: number): void => {
@@ -31,7 +31,8 @@ export function collectionContent(content: LocationContent[]): DocumentFragment 
           throw new Error("Kartenbild besitzt keine geprüften Bildmaße");
         }
         const image = document.createElement("img");
-        image.src = locationAddress(value.url, true);
+        const address = locationAddress(value.url, true);
+        if (materialize) image.src = address;
         image.alt = value.description;
         image.width = value.width;
         image.height = value.height;
@@ -39,6 +40,10 @@ export function collectionContent(content: LocationContent[]): DocumentFragment 
         parent.appendChild(image);
       } else if (value.kind === "element" && allowedTags.has(value.tag)) {
         const element = document.createElement(value.tag);
+        if (value.title !== undefined) {
+          if (typeof value.title !== "string" || value.title.length > 2000) throw new Error("Ungültige Standortbeschriftung");
+          element.title = value.title;
+        }
         if (value.tag === "a") {
           if (!value.href) throw new Error("Standortverweis ohne ursprüngliches Ziel");
           element.setAttribute("href", locationAddress(value.href));
