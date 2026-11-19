@@ -9,7 +9,15 @@ export interface CatalogProduct {
 export interface CatalogEntry {
   id: string;
   label: string;
+  anchors: { trigger: string | null; panel: string | null };
   products: CatalogProduct[];
+}
+
+export interface CatalogDisclosure {
+  details: HTMLDetailsElement;
+  summary: HTMLElement;
+  panel: HTMLElement;
+  prepare: () => void;
 }
 
 export interface CatalogGroup {

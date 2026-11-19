@@ -1,12 +1,15 @@
 import "./catalog.css";
 import { catalogProduct, localCatalogAddress } from "./catalog-product";
-import type { ProductCatalog } from "./catalog-types";
+import { bindCatalogNavigation, validateCatalogAnchors } from "./catalog-navigation";
+import { mountCatalogPrint } from "./catalog-print";
+import type { CatalogDisclosure, ProductCatalog } from "./catalog-types";
 
 export function mountCatalog(container: HTMLElement, catalog: ProductCatalog): () => void {
   const entries = catalog.groups.flatMap((group) => group.entries);
   if (!entries.length || entries.length > 512 || new Set(entries.map((entry) => entry.id)).size !== entries.length)
     throw new Error("Produktkatalog benötigt eindeutige begrenzte Anwendungsfälle");
   if (!catalog.contact.label.trim()) throw new Error("Kontaktbeschriftung fehlt");
+  validateCatalogAnchors(entries);
   const contact = localCatalogAddress(catalog.contact.href);
   for (const entry of entries) {
     if (!/^[a-z0-9][a-z0-9_-]{0,127}$/i.test(entry.id)) throw new Error("Anwendungsfall benötigt eine eindeutige Kennung");
@@ -18,8 +21,10 @@ export function mountCatalog(container: HTMLElement, catalog: ProductCatalog): (
   }
   const content = document.createElement("div");
   content.className = "product-catalog";
-  const disclosures: HTMLDetailsElement[] = [];
-  const listeners: { element: HTMLDetailsElement; toggle: () => void }[] = [];
+  const screen = document.createElement("div");
+  screen.className = "catalog-screen";
+  content.append(screen);
+  const disclosures: CatalogDisclosure[] = [];
   let previousLetter = "";
   for (const group of catalog.groups) {
     if (!group.letter.trim() || !group.title.trim()) throw new Error("Kataloggruppe benötigt ihre Originalbeschriftung");
@@ -27,7 +32,7 @@ export function mountCatalog(container: HTMLElement, catalog: ProductCatalog): (
       const letter = document.createElement("h2");
       letter.textContent = group.letter;
       letter.className = "catalog-letter";
-      content.append(letter);
+      screen.append(letter);
       previousLetter = group.letter;
     }
     const section = document.createElement("section");
@@ -41,13 +46,13 @@ export function mountCatalog(container: HTMLElement, catalog: ProductCatalog): (
       const summary = document.createElement("summary");
       const panel = document.createElement("div");
       summary.textContent = entry.label;
+      if (entry.anchors.trigger) summary.id = entry.anchors.trigger;
+      if (entry.anchors.panel) panel.id = entry.anchors.panel;
       summary.dataset.sourceCatalogTrigger = entry.id;
       panel.dataset.sourceCatalog = entry.id;
       panel.className = "catalog-products";
       let prepared = false;
-      const toggle = (): void => {
-        if (!details.open) return;
-        for (const other of disclosures) if (other !== details) other.open = false;
+      const prepare = (): void => {
         if (prepared) return;
         if (entry.products.length) panel.append(...entry.products.map(catalogProduct));
         else {
@@ -59,16 +64,17 @@ export function mountCatalog(container: HTMLElement, catalog: ProductCatalog): (
         prepared = true;
       };
       details.append(summary, panel);
-      details.addEventListener("toggle", toggle);
-      disclosures.push(details);
-      listeners.push({ element: details, toggle });
+      disclosures.push({ details, summary, panel, prepare });
       section.append(details);
     }
-    content.append(section);
+    screen.append(section);
   }
   container.append(content);
+  const removeNavigation = bindCatalogNavigation(disclosures);
+  const removePrint = mountCatalogPrint(content, catalog);
   return () => {
-    for (const { element, toggle } of listeners) element.removeEventListener("toggle", toggle);
+    removeNavigation();
+    removePrint();
     content.remove();
   };
 }
