@@ -4,6 +4,7 @@ import "./panorama.css";
 import { panoramaScene } from "./panorama-scenes";
 import { bindPanorama, changePanoramaZoom } from "./panorama-runtime";
 import { panoramaInformation } from "./panorama-information";
+import { fitPanoramaFrame } from "./panorama-frame";
 import type { PanoramaInformation, PanoramaMessages, PanoramaTour, PanoramaViewer } from "./panorama-types";
 
 export function mountPanorama(
@@ -80,8 +81,10 @@ export function mountPanorama(
   button(messages.fullscreen, () => viewer.toggleFullscreen()).dataset.panoramaAction = "fullscreen";
   bindPanorama(container, view, navigation, status, viewer, tour, messages);
   const disposeInformation = information ? panoramaInformation(container, navigation, information, messages) : undefined;
+  const disposeFrame = fitPanoramaFrame(container);
   const destroy = viewer.destroy.bind(viewer);
   viewer.destroy = () => {
+    disposeFrame();
     disposeInformation?.();
     destroy();
     view.remove();
