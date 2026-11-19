@@ -1,0 +1,30 @@
+.location-map {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.location-map iframe {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: clamp(20rem, 48vh, 32rem);
+  border: 1px solid currentcolor;
+  border-radius: 0.5rem;
+}
+
+.location-map button {
+  justify-self: start;
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: 0.65rem 1rem;
+  overflow-wrap: anywhere;
+  font: inherit;
+  cursor: pointer;
+}
+
+.location-map p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
