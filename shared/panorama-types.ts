@@ -57,6 +57,7 @@ export interface PanoramaViewer {
   loadScene(scene: string): PanoramaViewer;
   toggleFullscreen(): PanoramaViewer;
   resize(): PanoramaViewer;
+  stopMovement(): void;
   destroy(): void;
   on(event: string, callback: () => void): PanoramaViewer;
 }

@@ -1,0 +1,117 @@
+import { horizontalFov, originalFov } from "./panorama-scenes";
+import type { PanoramaScene, PanoramaTour, PanoramaViewer } from "./panorama-types";
+
+function setting(value: string | undefined, fallback: number): number {
+  const result = value === undefined ? fallback : Number(value);
+  if (!Number.isFinite(result)) throw new Error("Panorama besitzt einen ungültigen ursprünglichen Bewegungsparameter");
+  return result;
+}
+
+export function panoramaMotion(
+  view: HTMLElement,
+  navigation: HTMLElement,
+  viewer: PanoramaViewer,
+  tour: PanoramaTour,
+): { update: (at: number) => void; destroy: () => void } {
+  let previous = performance.now();
+  let interaction = Number.NEGATIVE_INFINITY;
+  let held = false;
+  let velocity = 0;
+  let direction = 1;
+  const scene = (): PanoramaScene => {
+    const current = tour.scenes.find((entry) => entry.url === viewer.getScene());
+    if (!current) throw new Error("Panoramabewegung besitzt keine aktuelle Originalszene");
+    return current;
+  };
+  const zoom = (current: PanoramaScene, amount: number): void => {
+    const mode = current.fov_mode ?? 0;
+    const fov = originalFov(viewer.getHfov(), mode, view.clientWidth, view.clientHeight);
+    const next = fov * Math.exp((amount / 90) * Math.cos((fov * Math.PI) / 360));
+    const bounded = Math.max(current.camera.min.fov, Math.min(current.camera.max.fov, next));
+    viewer.setHfov(horizontalFov(bounded, mode, view.clientWidth, view.clientHeight), false);
+  };
+  const begin = (): void => {
+    held = true;
+    velocity = 0;
+    interaction = performance.now();
+  };
+  const end = (): void => {
+    if (!held) return;
+    held = false;
+    interaction = performance.now();
+  };
+  const key = (): void => {
+    velocity = 0;
+    interaction = performance.now();
+  };
+  const wheel = (event: WheelEvent): void => {
+    const current = scene();
+    if (current.control.lockedwheel === "1" || event.deltaY === 0) return;
+    event.preventDefault();
+    interaction = performance.now();
+    viewer.stopMovement();
+    const invert = current.control.invertwheel === "1" ? 1 : -1;
+    velocity = Math.sign(event.deltaY) * invert * setting(current.control.speedwheel, 1);
+    zoom(current, velocity);
+    if (current.control.simulatemass === "0") velocity = 0;
+    previous = performance.now();
+  };
+  for (const target of [view, navigation]) {
+    target.addEventListener("pointerdown", begin);
+    target.addEventListener("keydown", key);
+    target.addEventListener("keyup", key);
+  }
+  window.addEventListener("pointerup", end);
+  window.addEventListener("pointercancel", end);
+  view.addEventListener("wheel", wheel, { passive: false });
+  viewer.on("scenechange", () => {
+    velocity = 0;
+    direction = 1;
+    held = false;
+    interaction = Number.NEGATIVE_INFINITY;
+  });
+  return {
+    update: (at) => {
+      const elapsed = Math.max(0, Math.min(at - previous, 100));
+      previous = at;
+      const current = scene();
+      if (Math.abs(velocity) > 0.0001 && elapsed > 0) {
+        const frames = elapsed * 0.06;
+        const decay = 0.9 ** frames;
+        zoom(current, (velocity * (0.9 * (1 - decay))) / 0.1);
+        velocity *= decay;
+      }
+      const speed = setting(current.autorotate.speed, 0);
+      const delay = setting(current.autorotate.delay, 5) * 1000;
+      if (!speed || held || at - interaction < delay || view.dataset.panoramaLoaded === "false") return;
+      let yaw = viewer.getYaw() + direction * speed * elapsed * 0.06;
+      if (current.camera.max.pan - current.camera.min.pan < 360) {
+        const minimum = -current.camera.max.pan + viewer.getHfov() / 2;
+        const maximum = -current.camera.min.pan - viewer.getHfov() / 2;
+        if (minimum < maximum && (yaw < minimum || yaw > maximum)) {
+          yaw = Math.max(minimum, Math.min(maximum, yaw));
+          direction *= -1;
+        }
+      }
+      viewer.setYaw(yaw, false);
+      const horizon = setting(current.autorotate.returntohorizon, 0);
+      if (horizon > 0) {
+        const factor = Math.max(0, 1 - horizon / 100) ** (elapsed * 0.06);
+        viewer.setPitch(viewer.getPitch() * factor, false);
+        const mode = current.fov_mode ?? 0;
+        const start = horizontalFov(current.camera.start.fov, mode, view.clientWidth, view.clientHeight);
+        viewer.setHfov(start + (viewer.getHfov() - start) * factor, false);
+      }
+    },
+    destroy: () => {
+      for (const target of [view, navigation]) {
+        target.removeEventListener("pointerdown", begin);
+        target.removeEventListener("keydown", key);
+        target.removeEventListener("keyup", key);
+      }
+      window.removeEventListener("pointerup", end);
+      window.removeEventListener("pointercancel", end);
+      view.removeEventListener("wheel", wheel);
+    },
+  };
+}

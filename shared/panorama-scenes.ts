@@ -38,9 +38,10 @@ export function panoramaScene(scene: PanoramaScene, width: number, height: numbe
     maxHfov: horizontalFov(max.fov, scene.fov_mode ?? 0, width, height),
     draggable: scene.control.lockedmouse !== "1",
     disableKeyboardCtrl: scene.control.lockedkeyboard === "1",
-    mouseZoom: scene.control.lockedwheel !== "1",
+    mouseZoom: false,
     keyboardZoom: scene.control.lockedkeyboard !== "1",
-    autoRotate: scene.autorotate.startloaded === "1" ? Number(scene.autorotate.speed) : false,
+    autoRotate: false,
+    friction: scene.control.simulatemass === "0" ? 1 : 0.1,
     doubleClickZoom: false,
     hotSpots: scene.hotspots
       .filter((hotspot) => hotspot.scene !== null)

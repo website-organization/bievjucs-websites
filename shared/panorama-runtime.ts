@@ -1,4 +1,5 @@
 import { horizontalFov, originalFov, panoramaScene } from "./panorama-scenes";
+import { panoramaMotion } from "./panorama-motion";
 import type { PanoramaMessages, PanoramaTour, PanoramaViewer } from "./panorama-types";
 
 export function changePanoramaZoom(viewer: PanoramaViewer, view: HTMLElement, tour: PanoramaTour, amount: number): void {
@@ -25,6 +26,8 @@ export function bindPanorama(
   let fov = initial.camera.start.fov;
   let resizing = false;
   let previous = "";
+  view.dataset.panoramaLoaded = "false";
+  const motion = panoramaMotion(view, navigation, viewer, tour);
   const update = (): void => {
     if (resizing || view.clientWidth !== width || view.clientHeight !== height) return;
     const scene = tour.scenes.find((entry) => entry.url === viewer.getScene());
@@ -44,15 +47,18 @@ export function bindPanorama(
   viewer.on("scenechange", () => {
     fov = tour.scenes.find((entry) => entry.url === viewer.getScene())?.camera.start.fov ?? fov;
     container.dataset.panoramaReady = "false";
+    view.dataset.panoramaLoaded = "false";
     status.textContent = messages.loading;
   });
   viewer.on("load", () => {
     container.dataset.panoramaReady = "true";
+    view.dataset.panoramaLoaded = "true";
     status.textContent = tour.scenes.find((scene) => scene.url === viewer.getScene())?.label ?? "";
     update();
   });
   viewer.on("error", () => {
     container.dataset.panoramaReady = "false";
+    view.dataset.panoramaLoaded = "false";
     status.textContent = messages.error;
   });
   const observer = new ResizeObserver(() => {
@@ -71,7 +77,8 @@ export function bindPanorama(
   });
   observer.observe(view);
   let animation = 0;
-  const observeCamera = (): void => {
+  const observeCamera = (at: number): void => {
+    motion.update(at);
     update();
     animation = requestAnimationFrame(observeCamera);
   };
@@ -79,6 +86,7 @@ export function bindPanorama(
   const destroy = viewer.destroy.bind(viewer);
   viewer.destroy = () => {
     cancelAnimationFrame(animation);
+    motion.destroy();
     observer.disconnect();
     destroy();
   };
