@@ -1,5 +1,6 @@
 import type { PanoramaScene } from "./panorama-types";
 import { panoramaHotspot } from "./panorama-hotspots";
+import { panoramaPitchBounds } from "./panorama-pitch";
 
 export function panoramaYaw(pan: number): number {
   return ((((180 - pan) % 360) + 360) % 360) - 180;
@@ -32,8 +33,7 @@ export function panoramaScene(scene: PanoramaScene, width: number, height: numbe
     hfov: horizontalFov(start.fov, scene.fov_mode ?? 0, width, height),
     minYaw: limited ? -max.pan : -180,
     maxYaw: limited ? -min.pan : 180,
-    minPitch: min.tilt,
-    maxPitch: max.tilt,
+    ...panoramaPitchBounds(scene, horizontalFov(start.fov, scene.fov_mode ?? 0, width, height), width, height),
     minHfov: horizontalFov(min.fov, scene.fov_mode ?? 0, width, height),
     maxHfov: horizontalFov(max.fov, scene.fov_mode ?? 0, width, height),
     draggable: scene.control.lockedmouse !== "1",

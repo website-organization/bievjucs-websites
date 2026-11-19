@@ -49,6 +49,7 @@ export interface PanoramaViewer {
   getYaw(): number;
   getPitch(): number;
   getHfov(): number;
+  getConfig(): Record<string, unknown>;
   setYaw(value: number, animated?: boolean): PanoramaViewer;
   setPitch(value: number, animated?: boolean): PanoramaViewer;
   setHfov(value: number, animated?: boolean): PanoramaViewer;
