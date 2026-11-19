@@ -1,0 +1,48 @@
+.panorama-view {
+  position: relative;
+}
+
+.panorama-view .pnlm-load-box {
+  visibility: hidden;
+}
+
+.panorama-loading {
+  position: absolute;
+  z-index: 3;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  gap: 12px;
+  width: min(22rem, calc(100% - 48px));
+  box-sizing: border-box;
+  border-radius: 12px;
+  padding: 20px;
+  background: #10212be6;
+  color: #fff;
+  font: inherit;
+}
+
+.panorama-loading[hidden] {
+  display: none;
+}
+
+.panorama-loading progress {
+  width: 100%;
+}
+
+.panorama-loading button {
+  justify-self: end;
+  min-height: 44px;
+  border: 1px solid currentcolor;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.panorama-loading button:focus-visible {
+  outline: 3px solid #d28d24;
+  outline-offset: 3px;
+}

@@ -6,6 +6,7 @@ import { bindPanorama, changePanoramaZoom } from "./panorama-runtime";
 import { panoramaInformation } from "./panorama-information";
 import { fitPanoramaFrame } from "./panorama-frame";
 import { fitStandalonePanorama } from "./panorama-standalone";
+import { panoramaLoading } from "./panorama-loading";
 import type { PanoramaInformation, PanoramaMessages, PanoramaTour, PanoramaViewer } from "./panorama-types";
 
 export function mountPanorama(
@@ -65,6 +66,7 @@ export function mountPanorama(
   button(messages.zoomOut, () => changePanoramaZoom(viewer, view, tour, 10)).dataset.panoramaAction = "zoom-out";
   button(messages.fullscreen, () => viewer.toggleFullscreen()).dataset.panoramaAction = "fullscreen";
   const disposeInformation = information ? panoramaInformation(container, navigation, information, messages) : undefined;
+  const loadStarted = performance.now();
   const viewer = api.viewer(view, {
     default: {
       firstScene: tour.initial,
@@ -75,6 +77,7 @@ export function mountPanorama(
     },
     scenes: Object.fromEntries(tour.scenes.map((scene) => [scene.url, panoramaScene(scene, view.clientWidth, view.clientHeight)])),
   });
+  const disposeLoading = panoramaLoading(view, viewer, tour, messages, loadStarted);
   viewer.toggleFullscreen = () => {
     const action = document.fullscreenElement === container ? document.exitFullscreen() : container.requestFullscreen();
     void action.catch(() => {
@@ -89,6 +92,7 @@ export function mountPanorama(
     disposeStandalone();
     disposeFrame();
     disposeInformation?.();
+    disposeLoading();
     destroy();
     view.remove();
     navigation.remove();
