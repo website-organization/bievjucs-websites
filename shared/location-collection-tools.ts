@@ -1,0 +1,80 @@
+import { latLng, polyline, type LeafletMouseEvent } from "leaflet";
+import { collectionButton } from "./location-collection-content";
+import { collectionBounds } from "./location-collection-engine";
+import type { CollectionMessages, CollectionRuntime, LocationCollection } from "./location-collection-types";
+
+export function mountCollectionTools(
+  container: HTMLElement,
+  toolbar: HTMLElement,
+  status: HTMLElement,
+  runtime: CollectionRuntime,
+  data: LocationCollection,
+  messages: CollectionMessages,
+): () => void {
+  const { map } = runtime;
+  collectionButton(messages.showAll, () => map.fitBounds(collectionBounds(data), { padding: [24, 24], maxZoom: 12 }), toolbar);
+  collectionButton(
+    messages.fullscreen,
+    () => {
+      const result = document.fullscreenElement === container ? document.exitFullscreen() : container.requestFullscreen();
+      void result.catch(() => {
+        status.textContent = messages.mapError;
+      });
+    },
+    toolbar,
+  );
+  collectionButton(
+    messages.locate,
+    () => {
+      status.textContent = messages.locating;
+      map.locate({ setView: true, maxZoom: 14, watch: false });
+    },
+    toolbar,
+  );
+  const located = (): void => {
+    status.textContent = "";
+  };
+  const unavailable = (): void => {
+    status.textContent = messages.locationDenied;
+  };
+  map.on("locationfound", located);
+  map.on("locationerror", unavailable);
+  let measuring = false;
+  const points: ReturnType<typeof latLng>[] = [];
+  const line = polyline([], { color: "#b42318", weight: 3 }).addTo(map);
+  const measure = collectionButton(
+    messages.measure,
+    () => {
+      measuring = !measuring;
+      measure.setAttribute("aria-pressed", String(measuring));
+      container.classList.toggle("collection-measuring", measuring);
+    },
+    toolbar,
+  );
+  measure.setAttribute("aria-pressed", "false");
+  const addPoint = (event: LeafletMouseEvent): void => {
+    if (!measuring) return;
+    points.push(event.latlng);
+    line.setLatLngs(points);
+    const length = points.reduce((sum, point, index) => sum + (index ? point.distanceTo(points[index - 1]) : 0), 0);
+    status.textContent = new Intl.NumberFormat(data.language, { style: "unit", unit: "kilometer", maximumFractionDigits: 2 }).format(length / 1000);
+  };
+  map.on("click", addPoint);
+  collectionButton(
+    messages.clearMeasurement,
+    () => {
+      points.splice(0);
+      line.setLatLngs([]);
+      status.textContent = "";
+    },
+    toolbar,
+  );
+  return () => {
+    map.stopLocate();
+    map.off("locationfound", located);
+    map.off("locationerror", unavailable);
+    map.off("click", addPoint);
+    line.remove();
+    container.classList.remove("collection-measuring");
+  };
+}

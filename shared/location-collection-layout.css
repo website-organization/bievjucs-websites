@@ -1,0 +1,43 @@
+.collection-marker-control {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+}
+.collection-marker-point {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px #172b4270;
+}
+.collection-marker-selected .collection-marker-point {
+  width: 22px;
+  height: 22px;
+  outline: 3px solid #172b42;
+}
+.collection-measuring .leaflet-container {
+  cursor: crosshair;
+}
+.location-collection:fullscreen {
+  box-sizing: border-box;
+  overflow: auto;
+  padding: 1rem;
+  background: #fff;
+  color: #172b42;
+}
+@media (max-width: 899px) {
+  .collection-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .collection-location-list {
+    max-height: 18rem;
+  }
+  .collection-canvas {
+    height: 24rem;
+  }
+  .collection-placeholder {
+    padding: 1rem;
+  }
+}
