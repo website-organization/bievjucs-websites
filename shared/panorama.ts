@@ -77,6 +77,7 @@ export function mountPanorama(
   const disposeProvenance = panoramaProvenance(container, view, navigation, tour, messages);
   const playback = panoramaPlayback(view, navigation, messages);
   const disposeReset = panoramaReset(navigation, () => viewer, messages);
+  const disposeFrame = fitPanoramaFrame(container);
   const loadStarted = performance.now();
   const viewer = api.viewer(view, {
     default: {
@@ -91,7 +92,6 @@ export function mountPanorama(
   const disposeLoading = panoramaLoading(view, viewer, tour, messages, loadStarted);
   const disposeFullscreen = panoramaFullscreen(container, viewer);
   bindPanorama(container, view, navigation, status, viewer, tour, messages, playback);
-  const disposeFrame = fitPanoramaFrame(container);
   const destroy = viewer.destroy.bind(viewer);
   viewer.destroy = () => {
     disposeFullscreen();

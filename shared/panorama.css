@@ -4,6 +4,17 @@
   color: inherit;
 }
 
+.panorama.panorama-fit-frame:not(:fullscreen):not(.panorama-viewport) {
+  height: auto !important;
+  min-height: 0;
+}
+
+.panorama-fit-frame:not(:fullscreen):not(.panorama-viewport) .panorama-view {
+  flex: none;
+  height: clamp(260px, 55vw, 540px);
+  min-height: 260px;
+}
+
 .panorama-view {
   width: 100%;
   height: clamp(260px, 55vw, 540px);
