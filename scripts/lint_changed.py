@@ -61,6 +61,7 @@ def main():
     python_files = [name for name in changed_paths if name.endswith(".py")]
     typescript_files = [name for name in changed_paths if name.endswith((".ts", ".tsx"))]
     html_files = [name for name in changed_paths if name.endswith(".html")]
+    css_files = [name for name in changed_paths if name.endswith(".css")]
     if python_files:
         run(".venv/bin/ruff", "check", *python_files)
         run(".venv/bin/ruff", "format", "--check", *python_files)
@@ -69,6 +70,8 @@ def main():
         run("node_modules/.bin/tsc", "--noEmit")
     if html_files:
         run("node_modules/.bin/html-validate", *html_files)
+    if css_files or html_files:
+        run("just", "check-styles", *css_files, *html_files)
     if typescript_files or html_files:
         run("node_modules/.bin/prettier", "--check", *typescript_files, *html_files)
 

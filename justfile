@@ -31,6 +31,9 @@ format-source *files:
 format-python *files:
     .venv/bin/ruff format "$@"
 
+check-styles *files:
+    node --import tsx scripts/check-styles.ts "$@"
+
 typecheck:
     node_modules/.bin/tsc --noEmit
 
