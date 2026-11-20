@@ -50,6 +50,8 @@ export function panoramaMotion(
   const blur = (): void => {
     pointers.clear();
     keyboard.clear();
+    view.dispatchEvent(new FocusEvent("blur"));
+    viewer.stopMovement();
     velocity = 0;
     interaction = performance.now();
   };
