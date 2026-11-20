@@ -7,6 +7,7 @@ import { panoramaInformation } from "./panorama-information";
 import { fitPanoramaFrame } from "./panorama-frame";
 import { fitStandalonePanorama } from "./panorama-standalone";
 import { panoramaLoading } from "./panorama-loading";
+import { preparedPanoramaInformation } from "./panorama-content";
 import type { PanoramaInformation, PanoramaMessages, PanoramaTour, PanoramaViewer } from "./panorama-types";
 
 export function mountPanorama(
@@ -65,7 +66,8 @@ export function mountPanorama(
   button(messages.zoomIn, () => changePanoramaZoom(viewer, view, tour, -10)).dataset.panoramaAction = "zoom-in";
   button(messages.zoomOut, () => changePanoramaZoom(viewer, view, tour, 10)).dataset.panoramaAction = "zoom-out";
   button(messages.fullscreen, () => viewer.toggleFullscreen()).dataset.panoramaAction = "fullscreen";
-  const disposeInformation = information ? panoramaInformation(container, navigation, information, messages) : undefined;
+  const preparedInformation = preparedPanoramaInformation(tour, information);
+  const disposeInformation = preparedInformation ? panoramaInformation(container, navigation, preparedInformation, messages) : undefined;
   const loadStarted = performance.now();
   const viewer = api.viewer(view, {
     default: {

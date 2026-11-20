@@ -26,6 +26,11 @@ export interface PanoramaTour {
   initial: string;
   scenes: PanoramaScene[];
   navigation: { label: string; scene: string | null; url: string | null }[];
+  information?: {
+    label: string;
+    texts: string[];
+    images: { label: string; src: string; width: number; height: number }[];
+  };
 }
 
 export interface PanoramaMessages {
