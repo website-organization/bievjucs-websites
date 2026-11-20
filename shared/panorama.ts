@@ -9,6 +9,9 @@ import { fitStandalonePanorama } from "./panorama-standalone";
 import { panoramaLoading } from "./panorama-loading";
 import { preparedPanoramaInformation } from "./panorama-content";
 import { panoramaProvenance } from "./panorama-provenance";
+import { preparePanoramaRenderer } from "./panorama-renderer";
+import { panoramaReset } from "./panorama-reset";
+import { panoramaPlayback } from "./panorama-playback";
 import type { PanoramaInformation, PanoramaMessages, PanoramaTour, PanoramaViewer } from "./panorama-types";
 
 export function mountPanorama(
@@ -25,6 +28,7 @@ export function mountPanorama(
     if (scene.hotspots.some((hotspot) => hotspot.scene !== null && !identifiers.has(hotspot.scene)))
       throw new Error("Panorama-Übergang besitzt kein Originalziel");
   }
+  preparePanoramaRenderer();
   const api = window.pannellum;
   const view = document.createElement("div");
   view.className = "panorama-view";
@@ -69,6 +73,9 @@ export function mountPanorama(
   button(messages.fullscreen, () => viewer.toggleFullscreen()).dataset.panoramaAction = "fullscreen";
   const preparedInformation = preparedPanoramaInformation(tour, information);
   const disposeInformation = preparedInformation ? panoramaInformation(container, navigation, preparedInformation, messages) : undefined;
+  const disposeProvenance = panoramaProvenance(container, view, navigation, tour, messages);
+  const playback = panoramaPlayback(view, navigation, messages);
+  const disposeReset = panoramaReset(navigation, () => viewer, messages);
   const loadStarted = performance.now();
   const viewer = api.viewer(view, {
     default: {
@@ -81,7 +88,6 @@ export function mountPanorama(
     scenes: Object.fromEntries(tour.scenes.map((scene) => [scene.url, panoramaScene(scene, view.clientWidth, view.clientHeight)])),
   });
   const disposeLoading = panoramaLoading(view, viewer, tour, messages, loadStarted);
-  const disposeProvenance = panoramaProvenance(container, view, navigation, tour, messages);
   viewer.toggleFullscreen = () => {
     const action = document.fullscreenElement === container ? document.exitFullscreen() : container.requestFullscreen();
     void action.catch(() => {
@@ -89,7 +95,7 @@ export function mountPanorama(
     });
     return viewer;
   };
-  bindPanorama(container, view, navigation, status, viewer, tour, messages);
+  bindPanorama(container, view, navigation, status, viewer, tour, messages, playback);
   const disposeFrame = fitPanoramaFrame(container);
   const destroy = viewer.destroy.bind(viewer);
   viewer.destroy = () => {
@@ -98,6 +104,7 @@ export function mountPanorama(
     disposeInformation?.();
     disposeLoading();
     disposeProvenance();
+    disposeReset();
     destroy();
     view.remove();
     navigation.remove();

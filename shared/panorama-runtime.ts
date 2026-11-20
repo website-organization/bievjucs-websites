@@ -2,6 +2,7 @@ import { horizontalFov, originalFov, panoramaFovBounds, panoramaScene } from "./
 import { panoramaMotion } from "./panorama-motion";
 import { panoramaPitchBounds } from "./panorama-pitch";
 import { panoramaYawBounds } from "./panorama-yaw";
+import type { panoramaPlayback } from "./panorama-playback";
 import type { PanoramaMessages, PanoramaTour, PanoramaViewer } from "./panorama-types";
 
 export function changePanoramaZoom(viewer: PanoramaViewer, view: HTMLElement, tour: PanoramaTour, amount: number): void {
@@ -20,6 +21,7 @@ export function bindPanorama(
   viewer: PanoramaViewer,
   tour: PanoramaTour,
   messages: PanoramaMessages,
+  playback?: ReturnType<typeof panoramaPlayback>,
 ): void {
   let width = view.clientWidth;
   let height = view.clientHeight;
@@ -29,7 +31,7 @@ export function bindPanorama(
   let resizing = false;
   let previous = "";
   view.dataset.panoramaLoaded = "false";
-  const motion = panoramaMotion(view, navigation, viewer, tour, messages);
+  const motion = panoramaMotion(view, navigation, viewer, tour, messages, playback);
   const synchronizePitch = (): void => {
     const scene = tour.scenes.find((entry) => entry.url === viewer.getScene());
     if (!scene || view.clientWidth <= 0 || view.clientHeight <= 0) return;

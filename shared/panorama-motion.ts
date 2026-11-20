@@ -16,6 +16,7 @@ export function panoramaMotion(
   viewer: PanoramaViewer,
   tour: PanoramaTour,
   messages?: PanoramaMessages,
+  playback = panoramaPlayback(view, navigation, messages),
 ): { update: (at: number) => void; destroy: () => void } {
   let previous = performance.now();
   let interaction = Number.NEGATIVE_INFINITY;
@@ -25,7 +26,6 @@ export function panoramaMotion(
   const keyboard = panoramaKeyboard(view, navigation, () => {
     interaction = performance.now();
   });
-  const playback = panoramaPlayback(view, navigation, messages);
   const scene = (): PanoramaScene => {
     const current = tour.scenes.find((entry) => entry.url === viewer.getScene());
     if (!current) throw new Error("Panoramabewegung besitzt keine aktuelle Originalszene");

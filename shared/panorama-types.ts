@@ -49,6 +49,7 @@ export interface PanoramaMessages {
   pauseMotion?: string;
   resumeMotion?: string;
   provenance?: string;
+  resetView?: string;
 }
 
 export interface PanoramaInformation {
