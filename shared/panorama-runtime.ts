@@ -56,9 +56,16 @@ export function bindPanorama(
     fov = tour.scenes.find((entry) => entry.url === viewer.getScene())?.camera.start.fov ?? fov;
     container.dataset.panoramaReady = "false";
     view.dataset.panoramaLoaded = "false";
+    for (const name of ["panoramaStartScene", "panoramaStartYaw", "panoramaStartPitch", "panoramaStartFov"]) delete container.dataset[name];
     status.textContent = messages.loading;
   });
   viewer.on("load", () => {
+    const scene = tour.scenes.find((entry) => entry.url === viewer.getScene());
+    if (!scene) throw new Error("Geladener Rundgang besitzt keine ursprüngliche Szenenzuordnung");
+    container.dataset.panoramaStartScene = viewer.getScene();
+    container.dataset.panoramaStartYaw = viewer.getYaw().toFixed(3);
+    container.dataset.panoramaStartPitch = viewer.getPitch().toFixed(3);
+    container.dataset.panoramaStartFov = originalFov(viewer.getHfov(), scene.fov_mode ?? 0, view.clientWidth, view.clientHeight).toFixed(3);
     container.dataset.panoramaReady = "true";
     view.dataset.panoramaLoaded = "true";
     status.textContent = tour.scenes.find((scene) => scene.url === viewer.getScene())?.label ?? "";
