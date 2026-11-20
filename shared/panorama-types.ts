@@ -9,6 +9,7 @@ export interface PanoramaHotspot {
   tilt: number;
   scene: string | null;
   attributes: Record<string, string>;
+  image?: { src: string; width: number; height: number };
 }
 
 export interface PanoramaScene {
@@ -26,6 +27,7 @@ export interface PanoramaTour {
   initial: string;
   scenes: PanoramaScene[];
   navigation: { label: string; scene: string | null; url: string | null }[];
+  provenance?: { texts: string[]; links: { text: string; url: string }[] };
   information?: {
     label: string;
     texts: string[];
@@ -46,6 +48,7 @@ export interface PanoramaMessages {
   motion?: string;
   pauseMotion?: string;
   resumeMotion?: string;
+  provenance?: string;
 }
 
 export interface PanoramaInformation {

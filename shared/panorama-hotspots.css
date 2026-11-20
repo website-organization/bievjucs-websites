@@ -1,0 +1,18 @@
+.panorama .pnlm-hotspot.panorama-hotspot-original {
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+
+.panorama-hotspot-original img {
+  display: block;
+  object-fit: contain;
+}
+
+.panorama .panorama-hotspot-original:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #123c4b;
+}

@@ -64,7 +64,7 @@ export function panoramaScene(scene: PanoramaScene, width: number, height: numbe
         text: hotspot.attributes.title ?? "",
         yaw: panoramaYaw(hotspot.pan),
         pitch: hotspot.tilt,
-        createTooltipFunc: (element: HTMLElement) => panoramaHotspot(element, index, hotspot.attributes.title ?? ""),
+        createTooltipFunc: (element: HTMLElement) => panoramaHotspot(element, index, hotspot.attributes.title ?? "", hotspot.image),
       })),
   };
 }

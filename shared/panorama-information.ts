@@ -5,9 +5,11 @@ export function panoramaInformation(
   navigation: HTMLElement,
   information: PanoramaInformation,
   messages: PanoramaMessages,
+  action = "information",
 ): () => void {
   const dialog = document.createElement("dialog");
   dialog.className = "panorama-information";
+  dialog.dataset.panoramaPanel = action;
   dialog.setAttribute("aria-label", information.label);
   const heading = document.createElement("h2");
   heading.textContent = information.label;
@@ -19,7 +21,7 @@ export function panoramaInformation(
   const open = document.createElement("button");
   open.type = "button";
   open.textContent = information.label;
-  open.dataset.panoramaAction = "information";
+  open.dataset.panoramaAction = action;
   open.addEventListener("click", () => dialog.showModal());
   container.append(dialog);
   navigation.append(open);
