@@ -24,8 +24,9 @@ export function panoramaProvenance(
   const button = navigation.querySelector<HTMLButtonElement>('[data-panorama-action="provenance"]');
   if (!button) throw new Error("Panorama-Herkunft benötigt ihre sichtbare Bedienung");
   const open = (event: MouseEvent): void => {
-    event.preventDefault();
     event.stopImmediatePropagation();
+    if (event.ctrlKey) return;
+    event.preventDefault();
     button.click();
   };
   view.addEventListener("contextmenu", open, true);
