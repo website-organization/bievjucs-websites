@@ -49,7 +49,7 @@ export function panoramaScene(scene: PanoramaScene, width: number, height: numbe
     minHfov: bounds.min,
     maxHfov: bounds.max,
     draggable: scene.control.lockedmouse !== "1",
-    disableKeyboardCtrl: scene.control.lockedkeyboard === "1",
+    disableKeyboardCtrl: false,
     mouseZoom: false,
     keyboardZoom: false,
     capturedKeyNumbers: [37, 38, 39, 40],

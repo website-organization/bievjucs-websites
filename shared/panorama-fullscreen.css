@@ -1,0 +1,22 @@
+.panorama.panorama-viewport {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  max-width: none;
+  overflow: auto;
+  padding: 12px;
+  box-sizing: border-box;
+  background: #fff;
+  color: #10212b;
+}
+
+.panorama-viewport .panorama-view {
+  flex: 1;
+  height: auto;
+  min-height: min(260px, 40dvh);
+}

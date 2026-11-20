@@ -12,6 +12,7 @@ import { panoramaProvenance } from "./panorama-provenance";
 import { preparePanoramaRenderer } from "./panorama-renderer";
 import { panoramaReset } from "./panorama-reset";
 import { panoramaPlayback } from "./panorama-playback";
+import { panoramaFullscreen } from "./panorama-fullscreen";
 import type { PanoramaInformation, PanoramaMessages, PanoramaTour, PanoramaViewer } from "./panorama-types";
 
 export function mountPanorama(
@@ -88,17 +89,12 @@ export function mountPanorama(
     scenes: Object.fromEntries(tour.scenes.map((scene) => [scene.url, panoramaScene(scene, view.clientWidth, view.clientHeight)])),
   });
   const disposeLoading = panoramaLoading(view, viewer, tour, messages, loadStarted);
-  viewer.toggleFullscreen = () => {
-    const action = document.fullscreenElement === container ? document.exitFullscreen() : container.requestFullscreen();
-    void action.catch(() => {
-      status.textContent = messages.error;
-    });
-    return viewer;
-  };
+  const disposeFullscreen = panoramaFullscreen(container, viewer);
   bindPanorama(container, view, navigation, status, viewer, tour, messages, playback);
   const disposeFrame = fitPanoramaFrame(container);
   const destroy = viewer.destroy.bind(viewer);
   viewer.destroy = () => {
+    disposeFullscreen();
     disposeStandalone();
     disposeFrame();
     disposeInformation?.();

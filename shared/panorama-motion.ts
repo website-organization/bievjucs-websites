@@ -2,6 +2,7 @@ import { horizontalFov, originalFov } from "./panorama-scenes";
 import { panoramaKeyboard } from "./panorama-keyboard";
 import { panoramaPlayback } from "./panorama-playback";
 import { panoramaYawBounds } from "./panorama-yaw";
+import { panoramaTouch } from "./panorama-touch";
 import type { PanoramaMessages, PanoramaScene, PanoramaTour, PanoramaViewer } from "./panorama-types";
 
 function setting(value: string | undefined, fallback: number): number {
@@ -23,14 +24,16 @@ export function panoramaMotion(
   const pointers = new Set<number>();
   let velocity = 0;
   let direction = 1;
-  const keyboard = panoramaKeyboard(view, navigation, () => {
-    interaction = performance.now();
-  });
   const scene = (): PanoramaScene => {
     const current = tour.scenes.find((entry) => entry.url === viewer.getScene());
     if (!current) throw new Error("Panoramabewegung besitzt keine aktuelle Originalszene");
     return current;
   };
+  const interact = (): void => {
+    interaction = performance.now();
+  };
+  const keyboard = panoramaKeyboard(view, navigation, interact, () => scene().control.lockedkeyboard !== "1");
+  const touch = panoramaTouch(view, viewer, scene, interact);
   const zoom = (current: PanoramaScene, amount: number): void => {
     const mode = current.fov_mode ?? 0;
     const fov = originalFov(viewer.getHfov(), mode, view.clientWidth, view.clientHeight);
@@ -81,6 +84,7 @@ export function panoramaMotion(
   });
   return {
     update: (at) => {
+      touch.update(at);
       const elapsed = Math.max(0, Math.min(at - previous, 100));
       previous = at;
       const current = scene();
@@ -104,6 +108,7 @@ export function panoramaMotion(
         playback.paused() ||
         dialogOpen ||
         pointers.size ||
+        touch.held() ||
         keyboard.held() ||
         at - interaction < delay ||
         view.dataset.panoramaLoaded === "false"
@@ -138,6 +143,7 @@ export function panoramaMotion(
       window.removeEventListener("blur", blur);
       view.removeEventListener("wheel", wheel);
       keyboard.destroy();
+      touch.destroy();
       playback.destroy();
     },
   };

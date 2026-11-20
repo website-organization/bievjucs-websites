@@ -9,7 +9,8 @@ export function fitPanoramaFrame(container: HTMLElement): () => void {
   let disposed = false;
   const resize = (): void => {
     pending = 0;
-    if (disposed || !frame.isConnected || document.fullscreenElement || frame.clientWidth <= 0) return;
+    if (disposed || !frame.isConnected || document.fullscreenElement || container.classList.contains("panorama-viewport")) return;
+    if (frame.clientWidth <= 0) return;
     if (frame.clientWidth !== width) {
       width = frame.clientWidth;
       frame.style.height = "1px";
