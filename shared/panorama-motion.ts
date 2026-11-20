@@ -23,7 +23,6 @@ export function panoramaMotion(
   let velocity = 0;
   let direction = 1;
   const keyboard = panoramaKeyboard(view, navigation, () => {
-    velocity = 0;
     interaction = performance.now();
   });
   const playback = panoramaPlayback(view, navigation, messages);
@@ -83,12 +82,17 @@ export function panoramaMotion(
       const elapsed = Math.max(0, Math.min(at - previous, 100));
       previous = at;
       const current = scene();
-      if (keyboard.zoom() && current.control.lockedkeyboard !== "1" && elapsed > 0) zoom(current, keyboard.zoom() * elapsed * 0.06);
-      if (Math.abs(velocity) > 0.0001 && elapsed > 0) {
+      if (keyboard.zoom() && current.control.lockedkeyboard !== "1" && elapsed > 0) {
+        velocity = keyboard.zoom();
+        zoom(current, velocity * elapsed * 0.06);
+      } else if (!pointers.size && !keyboard.held() && Math.abs(velocity) > 0.0001 && elapsed > 0) {
         const frames = elapsed * 0.06;
-        const decay = 0.9 ** frames;
-        zoom(current, (velocity * (0.9 * (1 - decay))) / 0.1);
-        velocity *= decay;
+        if (current.control.simulatemass === "0") velocity = 0;
+        else {
+          const decay = 0.9 ** frames;
+          zoom(current, (velocity * (0.9 * (1 - decay))) / 0.1);
+          velocity *= decay;
+        }
       }
       const speed = setting(current.autorotate.speed, 0);
       const delay = setting(current.autorotate.delay, 5) * 1000;
