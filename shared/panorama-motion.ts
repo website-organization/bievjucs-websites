@@ -1,5 +1,8 @@
 import { horizontalFov, originalFov } from "./panorama-scenes";
-import type { PanoramaScene, PanoramaTour, PanoramaViewer } from "./panorama-types";
+import { panoramaKeyboard } from "./panorama-keyboard";
+import { panoramaPlayback } from "./panorama-playback";
+import { panoramaYawBounds } from "./panorama-yaw";
+import type { PanoramaMessages, PanoramaScene, PanoramaTour, PanoramaViewer } from "./panorama-types";
 
 function setting(value: string | undefined, fallback: number): number {
   const result = value === undefined ? fallback : Number(value);
@@ -12,13 +15,18 @@ export function panoramaMotion(
   navigation: HTMLElement,
   viewer: PanoramaViewer,
   tour: PanoramaTour,
+  messages?: PanoramaMessages,
 ): { update: (at: number) => void; destroy: () => void } {
   let previous = performance.now();
   let interaction = Number.NEGATIVE_INFINITY;
   const pointers = new Set<number>();
-  const keys = new Set<string>();
   let velocity = 0;
   let direction = 1;
+  const keyboard = panoramaKeyboard(view, navigation, () => {
+    velocity = 0;
+    interaction = performance.now();
+  });
+  const playback = panoramaPlayback(view, navigation, messages);
   const scene = (): PanoramaScene => {
     const current = tour.scenes.find((entry) => entry.url === viewer.getScene());
     if (!current) throw new Error("Panoramabewegung besitzt keine aktuelle Originalszene");
@@ -40,23 +48,11 @@ export function panoramaMotion(
     if (!pointers.delete(event.pointerId)) return;
     interaction = performance.now();
   };
-  const key = (event: KeyboardEvent): void => {
-    const code = event.code || event.key;
-    if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Equal", "Minus", "NumpadAdd", "NumpadSubtract", "Space", "Enter"].includes(code)) {
-      if (event.type === "keydown") keys.add(code);
-      else keys.delete(code);
-    }
-    velocity = 0;
-    interaction = performance.now();
-  };
   const blur = (): void => {
     pointers.clear();
-    keys.clear();
+    keyboard.clear();
     velocity = 0;
     interaction = performance.now();
-  };
-  const releaseKey = (event: KeyboardEvent): void => {
-    if (keys.has(event.code || event.key)) key(event);
   };
   const wheel = (event: WheelEvent): void => {
     const current = scene();
@@ -72,24 +68,22 @@ export function panoramaMotion(
   };
   for (const target of [view, navigation]) {
     target.addEventListener("pointerdown", begin);
-    target.addEventListener("keydown", key);
-    target.addEventListener("keyup", key);
   }
   window.addEventListener("pointerup", end);
   window.addEventListener("pointercancel", end);
-  window.addEventListener("keyup", releaseKey);
   window.addEventListener("blur", blur);
   view.addEventListener("wheel", wheel, { passive: false });
   viewer.on("scenechange", () => {
     velocity = 0;
     direction = 1;
-    interaction = pointers.size || keys.size ? performance.now() : Number.NEGATIVE_INFINITY;
+    interaction = pointers.size || keyboard.held() ? performance.now() : Number.NEGATIVE_INFINITY;
   });
   return {
     update: (at) => {
       const elapsed = Math.max(0, Math.min(at - previous, 100));
       previous = at;
       const current = scene();
+      if (keyboard.zoom() && current.control.lockedkeyboard !== "1" && elapsed > 0) zoom(current, keyboard.zoom() * elapsed * 0.06);
       if (Math.abs(velocity) > 0.0001 && elapsed > 0) {
         const frames = elapsed * 0.06;
         const decay = 0.9 ** frames;
@@ -98,11 +92,22 @@ export function panoramaMotion(
       }
       const speed = setting(current.autorotate.speed, 0);
       const delay = setting(current.autorotate.delay, 5) * 1000;
-      if (!speed || pointers.size || keys.size || at - interaction < delay || view.dataset.panoramaLoaded === "false") return;
+      const dialogOpen = Boolean(view.closest(".panorama")?.querySelector("dialog[open]"));
+      if (
+        !speed ||
+        playback.paused() ||
+        dialogOpen ||
+        pointers.size ||
+        keyboard.held() ||
+        at - interaction < delay ||
+        view.dataset.panoramaLoaded === "false"
+      )
+        return;
       let yaw = viewer.getYaw() + direction * speed * elapsed * 0.06;
       if (current.camera.max.pan - current.camera.min.pan < 360) {
-        const minimum = -current.camera.max.pan + viewer.getHfov() / 2;
-        const maximum = -current.camera.min.pan - viewer.getHfov() / 2;
+        const bounds = panoramaYawBounds(current, viewer.getHfov(), viewer.getPitch(), view.clientWidth, view.clientHeight);
+        const minimum = bounds.minYaw + viewer.getHfov() / 2;
+        const maximum = bounds.maxYaw - viewer.getHfov() / 2;
         if (minimum < maximum && (yaw < minimum || yaw > maximum)) {
           yaw = Math.max(minimum, Math.min(maximum, yaw));
           direction *= -1;
@@ -121,14 +126,13 @@ export function panoramaMotion(
     destroy: () => {
       for (const target of [view, navigation]) {
         target.removeEventListener("pointerdown", begin);
-        target.removeEventListener("keydown", key);
-        target.removeEventListener("keyup", key);
       }
       window.removeEventListener("pointerup", end);
       window.removeEventListener("pointercancel", end);
-      window.removeEventListener("keyup", releaseKey);
       window.removeEventListener("blur", blur);
       view.removeEventListener("wheel", wheel);
+      keyboard.destroy();
+      playback.destroy();
     },
   };
 }

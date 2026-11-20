@@ -1,6 +1,7 @@
 import { horizontalFov, originalFov, panoramaFovBounds, panoramaScene } from "./panorama-scenes";
 import { panoramaMotion } from "./panorama-motion";
 import { panoramaPitchBounds } from "./panorama-pitch";
+import { panoramaYawBounds } from "./panorama-yaw";
 import type { PanoramaMessages, PanoramaTour, PanoramaViewer } from "./panorama-types";
 
 export function changePanoramaZoom(viewer: PanoramaViewer, view: HTMLElement, tour: PanoramaTour, amount: number): void {
@@ -28,11 +29,19 @@ export function bindPanorama(
   let resizing = false;
   let previous = "";
   view.dataset.panoramaLoaded = "false";
-  const motion = panoramaMotion(view, navigation, viewer, tour);
+  const motion = panoramaMotion(view, navigation, viewer, tour, messages);
   const synchronizePitch = (): void => {
     const scene = tour.scenes.find((entry) => entry.url === viewer.getScene());
     if (!scene || view.clientWidth <= 0 || view.clientHeight <= 0) return;
     Object.assign(viewer.getConfig(), panoramaPitchBounds(scene, viewer.getHfov(), view.clientWidth, view.clientHeight));
+    const bounds = panoramaYawBounds(scene, viewer.getHfov(), viewer.getPitch(), view.clientWidth, view.clientHeight);
+    Object.assign(viewer.getConfig(), bounds);
+    if (scene.camera.max.pan - scene.camera.min.pan < 360) {
+      const center = (bounds.minYaw + bounds.maxYaw) / 2;
+      const span = Math.max(0, (bounds.maxYaw - bounds.minYaw - viewer.getHfov()) / 2);
+      const yaw = Math.max(center - span, Math.min(center + span, viewer.getYaw()));
+      if (Math.abs(yaw - viewer.getYaw()) > 0.0001) viewer.setYaw(yaw, false);
+    }
   };
   for (const event of ["zoomchange", "scenechange", "load"]) viewer.on(event, synchronizePitch);
   synchronizePitch();
@@ -94,6 +103,7 @@ export function bindPanorama(
   observer.observe(view);
   let animation = 0;
   const observeCamera = (at: number): void => {
+    synchronizePitch();
     motion.update(at);
     update();
     animation = requestAnimationFrame(observeCamera);

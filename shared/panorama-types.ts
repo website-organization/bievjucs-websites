@@ -43,6 +43,9 @@ export interface PanoramaMessages {
   loading: string;
   error: string;
   close: string;
+  motion?: string;
+  pauseMotion?: string;
+  resumeMotion?: string;
 }
 
 export interface PanoramaInformation {
