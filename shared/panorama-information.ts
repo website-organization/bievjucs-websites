@@ -22,7 +22,11 @@ export function panoramaInformation(
   open.type = "button";
   open.textContent = information.label;
   open.dataset.panoramaAction = action;
-  open.addEventListener("click", () => dialog.showModal());
+  open.addEventListener("click", () => {
+    container.dispatchEvent(new Event("panorama-input-reset"));
+    dialog.showModal();
+  });
+  dialog.addEventListener("close", () => container.dispatchEvent(new Event("panorama-input-reset")));
   container.append(dialog);
   navigation.append(open);
   return () => {

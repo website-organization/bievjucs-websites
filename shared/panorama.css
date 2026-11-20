@@ -78,6 +78,14 @@
   background: #10212bb3;
 }
 
+.panorama-information-images {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
 .panorama-information button {
   min-height: 44px;
   padding: 8px 16px;

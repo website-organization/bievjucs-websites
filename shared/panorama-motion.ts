@@ -3,14 +3,13 @@ import { panoramaKeyboard } from "./panorama-keyboard";
 import { panoramaPlayback } from "./panorama-playback";
 import { panoramaYawBounds } from "./panorama-yaw";
 import { panoramaTouch } from "./panorama-touch";
+import { panoramaModalMotion } from "./panorama-modal-motion";
 import type { PanoramaMessages, PanoramaScene, PanoramaTour, PanoramaViewer } from "./panorama-types";
-
 function setting(value: string | undefined, fallback: number): number {
   const result = value === undefined ? fallback : Number(value);
   if (!Number.isFinite(result)) throw new Error("Panorama besitzt einen ungültigen ursprünglichen Bewegungsparameter");
   return result;
 }
-
 export function panoramaMotion(
   view: HTMLElement,
   navigation: HTMLElement,
@@ -56,11 +55,13 @@ export function panoramaMotion(
   const blur = (): void => {
     pointers.clear();
     keyboard.clear();
+    touch.clear();
     view.dispatchEvent(new FocusEvent("blur"));
     viewer.stopMovement();
     velocity = 0;
     interaction = performance.now();
   };
+  const modal = panoramaModalMotion(view, viewer, blur);
   const wheel = (event: WheelEvent): void => {
     const current = scene();
     if (current.control.lockedwheel === "1" || event.deltaY === 0) return;
@@ -85,9 +86,10 @@ export function panoramaMotion(
   });
   return {
     update: (at) => {
-      touch.update(at);
       const elapsed = Math.max(0, Math.min(at - previous, 100));
       previous = at;
+      if (modal.blocked()) return;
+      touch.update(at);
       const current = scene();
       if (keyboard.zoom() && current.control.lockedkeyboard !== "1" && elapsed > 0) {
         velocity = keyboard.zoom();
@@ -103,11 +105,9 @@ export function panoramaMotion(
       }
       const speed = setting(current.autorotate.speed, 0);
       const delay = setting(current.autorotate.delay, 5) * 1000;
-      const dialogOpen = Boolean(view.closest(".panorama")?.querySelector("dialog[open]"));
       if (
         !speed ||
         playback.paused() ||
-        dialogOpen ||
         pointers.size ||
         touch.held() ||
         keyboard.held() ||
@@ -141,6 +141,7 @@ export function panoramaMotion(
       window.removeEventListener("pointercancel", end);
       window.removeEventListener("blur", blur);
       view.removeEventListener("wheel", wheel);
+      modal.destroy();
       keyboard.destroy();
       touch.destroy();
       playback.destroy();

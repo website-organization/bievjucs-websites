@@ -47,7 +47,7 @@ export function panoramaKeyboard(
       !target.closest("input,textarea,select,[contenteditable]:not([contenteditable=false])") &&
       !container?.querySelector("dialog[open]");
     if (!eligible || !enabled()) {
-      if (target instanceof Node && view.contains(target)) event.stopPropagation();
+      if (container?.querySelector("dialog[open]") || (target instanceof Node && view.contains(target))) event.stopImmediatePropagation();
       return;
     }
     held.set(code, amount);

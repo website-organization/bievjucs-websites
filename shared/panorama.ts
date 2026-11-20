@@ -4,6 +4,7 @@ import "./panorama.css";
 import { panoramaScene } from "./panorama-scenes";
 import { bindPanorama, changePanoramaZoom } from "./panorama-runtime";
 import { panoramaInformation } from "./panorama-information";
+import { panoramaInformationImages } from "./panorama-information-images";
 import { fitPanoramaFrame } from "./panorama-frame";
 import { fitStandalonePanorama } from "./panorama-standalone";
 import { panoramaLoading } from "./panorama-loading";
@@ -75,6 +76,7 @@ export function mountPanorama(
   const preparedInformation = preparedPanoramaInformation(tour, information);
   const disposeInformation = preparedInformation ? panoramaInformation(container, navigation, preparedInformation, messages) : undefined;
   const disposeProvenance = panoramaProvenance(container, view, navigation, tour, messages);
+  const disposeInformationImages = panoramaInformationImages(container, tour);
   const playback = panoramaPlayback(view, navigation, messages);
   const disposeReset = panoramaReset(navigation, () => viewer, messages);
   const disposeFrame = fitPanoramaFrame(container);
@@ -100,6 +102,7 @@ export function mountPanorama(
     disposeInformation?.();
     disposeLoading();
     disposeProvenance();
+    disposeInformationImages();
     disposeReset();
     destroy();
     view.remove();
