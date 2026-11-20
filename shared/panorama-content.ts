@@ -1,9 +1,10 @@
 import type { PanoramaInformation, PanoramaTour } from "./panorama-types";
 import { panoramaImageBackground } from "./panorama-image-background";
+import { panoramaContentLinks } from "./panorama-content-links";
 
 export function preparedPanoramaInformation(tour: PanoramaTour, additional?: PanoramaInformation): PanoramaInformation | undefined {
   const original = tour.information;
-  if (!original || (!original.texts.length && !original.images.length)) return additional;
+  if (!original || (!original.texts.length && !original.images.length && !original.links?.length)) return additional;
   const content = additional?.content ?? document.createElement("div");
   const normalized = (value: string): string => value.normalize("NFKC").replace(/\s+/gu, " ").trim();
   for (const text of original.texts) {
@@ -31,5 +32,6 @@ export function preparedPanoramaInformation(tour: PanoramaTour, additional?: Pan
     image.style.height = "auto";
     panoramaImageBackground(image);
   }
+  panoramaContentLinks(content, original.links ?? []);
   return { label: additional?.label ?? original.label, content };
 }

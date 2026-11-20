@@ -30,6 +30,7 @@ export interface PanoramaTour {
     label: string;
     texts: string[];
     images: { label: string; src: string; width: number; height: number }[];
+    links?: { text: string; url: string }[];
   };
 }
 
