@@ -23,6 +23,20 @@ export function catalogProduct(product: CatalogProduct): HTMLElement {
   image.alt = product.image.alt || product.title;
   image.loading = "lazy";
   image.decoding = "async";
+  const { maxWidth, maxHeight } = product.image;
+  if (maxWidth !== undefined || maxHeight !== undefined) {
+    if (
+      typeof maxWidth !== "number" ||
+      typeof maxHeight !== "number" ||
+      !Number.isFinite(maxWidth) ||
+      !Number.isFinite(maxHeight) ||
+      maxWidth <= 0 ||
+      maxHeight <= 0
+    )
+      throw new Error("Produktbild benötigt gültige Original-Darstellungsgrenzen");
+    image.style.maxWidth = `min(100%, ${maxWidth}px)`;
+    image.style.maxHeight = `min(12rem, ${maxHeight}px)`;
+  }
   const imageLink = link("", "catalog-product-image");
   imageLink.append(image);
   const title = document.createElement("h4");
