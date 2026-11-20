@@ -45,7 +45,8 @@ export function mountPanorama(
   status.textContent = messages.loading;
   container.classList.add("panorama");
   const disposeStandalone = fitStandalonePanorama(container);
-  container.append(view, navigation, status);
+  const initialContent = [...container.childNodes];
+  container.replaceChildren(view, navigation, status);
   const button = (label: string, action: () => void): HTMLButtonElement => {
     const element = document.createElement("button");
     element.type = "button";
@@ -108,6 +109,7 @@ export function mountPanorama(
     view.remove();
     navigation.remove();
     status.remove();
+    container.append(...initialContent);
   };
   return viewer;
 }
