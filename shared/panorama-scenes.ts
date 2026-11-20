@@ -21,21 +21,34 @@ export function originalFov(hfov: number, mode: number, width: number, height: n
   return (360 / Math.PI) * Math.atan(Math.tan((hfov * Math.PI) / 360) / fovScale(mode, width, height));
 }
 
+export function panoramaFovBounds(scene: PanoramaScene, width: number, height: number): { min: number; max: number } {
+  const mode = scene.fov_mode ?? 0;
+  const horizontal = scene.camera.max.pan - scene.camera.min.pan;
+  const vertical = scene.camera.max.tilt - scene.camera.min.tilt;
+  const max = Math.min(
+    horizontalFov(scene.camera.max.fov, mode, width, height),
+    horizontal < 180 ? horizontal : Infinity,
+    vertical < 180 ? horizontalFov(vertical, 0, width, height) : Infinity,
+  );
+  return { min: Math.min(max, horizontalFov(scene.camera.min.fov, mode, width, height)), max };
+}
+
 export function panoramaScene(scene: PanoramaScene, width: number, height: number): Record<string, unknown> {
   const { start, min, max } = scene.camera;
   const limited = max.pan - min.pan < 360;
+  const bounds = panoramaFovBounds(scene, width, height);
   return {
     type: "cubemap",
     title: scene.label,
     cubeMap: scene.faces,
     yaw: panoramaYaw(start.pan),
     pitch: start.tilt,
-    hfov: horizontalFov(start.fov, scene.fov_mode ?? 0, width, height),
+    hfov: Math.max(bounds.min, Math.min(bounds.max, horizontalFov(start.fov, scene.fov_mode ?? 0, width, height))),
     minYaw: limited ? -max.pan : -180,
     maxYaw: limited ? -min.pan : 180,
     ...panoramaPitchBounds(scene, horizontalFov(start.fov, scene.fov_mode ?? 0, width, height), width, height),
-    minHfov: horizontalFov(min.fov, scene.fov_mode ?? 0, width, height),
-    maxHfov: horizontalFov(max.fov, scene.fov_mode ?? 0, width, height),
+    minHfov: bounds.min,
+    maxHfov: bounds.max,
     draggable: scene.control.lockedmouse !== "1",
     disableKeyboardCtrl: scene.control.lockedkeyboard === "1",
     mouseZoom: false,

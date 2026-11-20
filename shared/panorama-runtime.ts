@@ -1,4 +1,4 @@
-import { horizontalFov, originalFov, panoramaScene } from "./panorama-scenes";
+import { horizontalFov, originalFov, panoramaFovBounds, panoramaScene } from "./panorama-scenes";
 import { panoramaMotion } from "./panorama-motion";
 import { panoramaPitchBounds } from "./panorama-pitch";
 import type { PanoramaMessages, PanoramaTour, PanoramaViewer } from "./panorama-types";
@@ -85,7 +85,8 @@ export function bindPanorama(
     height = view.clientHeight;
     for (const entry of tour.scenes) viewer.addScene(entry.url, panoramaScene(entry, width, height));
     viewer.resize();
-    viewer.setHfovBounds([horizontalFov(scene.camera.min.fov, mode, width, height), horizontalFov(scene.camera.max.fov, mode, width, height)]);
+    const bounds = panoramaFovBounds(scene, width, height);
+    viewer.setHfovBounds([bounds.min, bounds.max]);
     viewer.setHfov(horizontalFov(fov, mode, width, height), false);
     resizing = false;
     update();

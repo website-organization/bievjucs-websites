@@ -15,7 +15,8 @@ export function panoramaMotion(
 ): { update: (at: number) => void; destroy: () => void } {
   let previous = performance.now();
   let interaction = Number.NEGATIVE_INFINITY;
-  let held = false;
+  const pointers = new Set<number>();
+  const keys = new Set<string>();
   let velocity = 0;
   let direction = 1;
   const scene = (): PanoramaScene => {
@@ -30,19 +31,32 @@ export function panoramaMotion(
     const bounded = Math.max(current.camera.min.fov, Math.min(current.camera.max.fov, next));
     viewer.setHfov(horizontalFov(bounded, mode, view.clientWidth, view.clientHeight), false);
   };
-  const begin = (): void => {
-    held = true;
+  const begin = (event: PointerEvent): void => {
+    pointers.add(event.pointerId);
     velocity = 0;
     interaction = performance.now();
   };
-  const end = (): void => {
-    if (!held) return;
-    held = false;
+  const end = (event: PointerEvent): void => {
+    if (!pointers.delete(event.pointerId)) return;
     interaction = performance.now();
   };
-  const key = (): void => {
+  const key = (event: KeyboardEvent): void => {
+    const code = event.code || event.key;
+    if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Equal", "Minus", "NumpadAdd", "NumpadSubtract", "Space", "Enter"].includes(code)) {
+      if (event.type === "keydown") keys.add(code);
+      else keys.delete(code);
+    }
     velocity = 0;
     interaction = performance.now();
+  };
+  const blur = (): void => {
+    pointers.clear();
+    keys.clear();
+    velocity = 0;
+    interaction = performance.now();
+  };
+  const releaseKey = (event: KeyboardEvent): void => {
+    if (keys.has(event.code || event.key)) key(event);
   };
   const wheel = (event: WheelEvent): void => {
     const current = scene();
@@ -63,12 +77,13 @@ export function panoramaMotion(
   }
   window.addEventListener("pointerup", end);
   window.addEventListener("pointercancel", end);
+  window.addEventListener("keyup", releaseKey);
+  window.addEventListener("blur", blur);
   view.addEventListener("wheel", wheel, { passive: false });
   viewer.on("scenechange", () => {
     velocity = 0;
     direction = 1;
-    held = false;
-    interaction = Number.NEGATIVE_INFINITY;
+    interaction = pointers.size || keys.size ? performance.now() : Number.NEGATIVE_INFINITY;
   });
   return {
     update: (at) => {
@@ -83,7 +98,7 @@ export function panoramaMotion(
       }
       const speed = setting(current.autorotate.speed, 0);
       const delay = setting(current.autorotate.delay, 5) * 1000;
-      if (!speed || held || at - interaction < delay || view.dataset.panoramaLoaded === "false") return;
+      if (!speed || pointers.size || keys.size || at - interaction < delay || view.dataset.panoramaLoaded === "false") return;
       let yaw = viewer.getYaw() + direction * speed * elapsed * 0.06;
       if (current.camera.max.pan - current.camera.min.pan < 360) {
         const minimum = -current.camera.max.pan + viewer.getHfov() / 2;
@@ -111,6 +126,8 @@ export function panoramaMotion(
       }
       window.removeEventListener("pointerup", end);
       window.removeEventListener("pointercancel", end);
+      window.removeEventListener("keyup", releaseKey);
+      window.removeEventListener("blur", blur);
       view.removeEventListener("wheel", wheel);
     },
   };
