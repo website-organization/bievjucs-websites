@@ -6,7 +6,7 @@
 
 .panorama.panorama-fit-frame:not(:fullscreen):not(.panorama-viewport) {
   height: auto !important;
-  min-height: 0;
+  min-height: 0 !important;
 }
 
 .panorama-fit-frame:not(:fullscreen):not(.panorama-viewport) .panorama-view {
@@ -31,7 +31,7 @@
 
 .panorama-standalone:not(.panorama-fit-frame):not(:fullscreen):not(.panorama-viewport) {
   height: auto !important;
-  min-height: 100dvh;
+  min-height: 100dvh !important;
 }
 
 .panorama-standalone .panorama-view {

@@ -1,4 +1,5 @@
 import type { PanoramaInformation, PanoramaMessages } from "./panorama-types";
+import { fitPanoramaDialog } from "./panorama-dialog";
 
 export function panoramaInformation(
   container: HTMLElement,
@@ -24,12 +25,23 @@ export function panoramaInformation(
   open.dataset.panoramaAction = action;
   open.addEventListener("click", () => {
     container.dispatchEvent(new Event("panorama-input-reset"));
+    fitPanoramaDialog(dialog);
     dialog.showModal();
   });
+  const resize = (): void => {
+    if (dialog.open) fitPanoramaDialog(dialog);
+  };
+  window.addEventListener("resize", resize);
+  const parent = window.frameElement ? window.parent : undefined;
+  parent?.addEventListener("resize", resize);
+  parent?.addEventListener("scroll", resize);
   dialog.addEventListener("close", () => container.dispatchEvent(new Event("panorama-input-reset")));
   container.append(dialog);
   navigation.append(open);
   return () => {
+    window.removeEventListener("resize", resize);
+    parent?.removeEventListener("resize", resize);
+    parent?.removeEventListener("scroll", resize);
     if (dialog.open) dialog.close();
     dialog.remove();
     open.remove();
