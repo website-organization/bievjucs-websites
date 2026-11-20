@@ -27,8 +27,11 @@
 .panorama-standalone {
   display: flex;
   flex-direction: column;
-  height: 100dvh;
-  min-height: 300px;
+}
+
+.panorama-standalone:not(.panorama-fit-frame):not(:fullscreen):not(.panorama-viewport) {
+  height: auto !important;
+  min-height: 100dvh;
 }
 
 .panorama-standalone .panorama-view {
