@@ -16,7 +16,7 @@ export function movePanoramaTouch(
   scene: PanoramaScene,
   before: ReturnType<typeof panoramaTouchGeometry>,
   after: ReturnType<typeof panoramaTouchGeometry>,
-): { yaw: number; pitch: number } {
+): { yaw: number; pitch: number; ratio: number } {
   const hfov = viewer.getHfov();
   const vfov = (360 / Math.PI) * Math.atan((Math.tan((hfov * Math.PI) / 360) * view.clientHeight) / view.clientWidth);
   const direction = scene.control.invertcontrol === "0" ? -1 : 1;
@@ -25,7 +25,6 @@ export function movePanoramaTouch(
   viewer.stopMovement();
   viewer.setYaw(viewer.getYaw() + yaw, false);
   viewer.setPitch(viewer.getPitch() + pitch, false);
-  if (before.distance > 0 && after.distance > 0)
-    viewer.setHfov((360 / Math.PI) * Math.atan((Math.tan((hfov * Math.PI) / 360) * before.distance) / after.distance), false);
-  return { yaw, pitch };
+  const ratio = before.distance > 0 && after.distance > 0 ? before.distance / after.distance : 1;
+  return { yaw, pitch, ratio };
 }

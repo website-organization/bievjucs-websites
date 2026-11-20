@@ -1,4 +1,5 @@
 import { movePanoramaTouch, panoramaTouchGeometry } from "./panorama-touch-geometry";
+import { panoramaTouchZoom } from "./panorama-touch-zoom";
 import type { PanoramaTouchPoint } from "./panorama-touch-geometry";
 import type { PanoramaScene, PanoramaViewer } from "./panorama-types";
 
@@ -9,6 +10,7 @@ export function panoramaTouch(
   interact: () => void,
 ): { update: (at: number) => void; held: () => boolean; clear: () => void; destroy: () => void } {
   const points = new Map<number, PanoramaTouchPoint>();
+  const zoom = panoramaTouchZoom(view, viewer, scene);
   let previous = performance.now();
   let moved = previous;
   let speed = { yaw: 0, pitch: 0 };
@@ -18,6 +20,7 @@ export function panoramaTouch(
     const identifiers = [...points.keys()];
     points.clear();
     speed = { yaw: 0, pitch: 0 };
+    zoom.clear();
     for (const identifier of identifiers) if (view.hasPointerCapture?.(identifier)) view.releasePointerCapture(identifier);
     viewer.stopMovement();
     interact();
@@ -27,6 +30,7 @@ export function panoramaTouch(
     points.set(identifier, { x, y });
     const at = performance.now();
     const delta = movePanoramaTouch(view, viewer, scene(), before, panoramaTouchGeometry(points.values()));
+    if (delta.ratio !== 1) zoom.move(delta.ratio);
     const frames = Math.max(1, (at - moved) * 0.06);
     speed = { yaw: delta.yaw / frames, pitch: delta.pitch / frames };
     moved = previous = at;
@@ -34,6 +38,7 @@ export function panoramaTouch(
   };
   const end = (identifier: number, cancelled: boolean): void => {
     if (!points.delete(identifier)) return;
+    if (cancelled) zoom.clear();
     if (cancelled || points.size || performance.now() - moved > 150) speed = { yaw: 0, pitch: 0 };
     if (view.hasPointerCapture?.(identifier)) view.releasePointerCapture(identifier);
     previous = performance.now();
@@ -44,6 +49,7 @@ export function panoramaTouch(
     if (event.type === "pointerdown") {
       if (!surface(event.target) || scene().control.lockedmouse === "1" || view.dataset.panoramaLoaded === "false") return;
       points.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      zoom.clear();
       speed = { yaw: 0, pitch: 0 };
       moved = previous = performance.now();
       view.setPointerCapture(event.pointerId);
@@ -61,6 +67,7 @@ export function panoramaTouch(
     if (!("PointerEvent" in window) && scene().control.lockedmouse !== "1" && view.dataset.panoramaLoaded !== "false") {
       if (event.type === "touchstart") {
         for (const point of event.changedTouches) points.set(point.identifier, { x: point.clientX, y: point.clientY });
+        zoom.clear();
         speed = { yaw: 0, pitch: 0 };
         moved = previous = performance.now();
         viewer.stopMovement();
@@ -70,6 +77,7 @@ export function panoramaTouch(
         for (const point of event.touches) points.set(point.identifier, { x: point.clientX, y: point.clientY });
         const at = performance.now();
         const delta = movePanoramaTouch(view, viewer, scene(), before, panoramaTouchGeometry(points.values()));
+        if (delta.ratio !== 1) zoom.move(delta.ratio);
         const frames = Math.max(1, (at - moved) * 0.06);
         speed = { yaw: delta.yaw / frames, pitch: delta.pitch / frames };
         moved = previous = at;
@@ -81,14 +89,21 @@ export function panoramaTouch(
   };
   const pointerEvents = ["pointerdown", "pointermove", "pointerup", "pointercancel", "lostpointercapture"] as const;
   const touchEvents = ["touchstart", "touchmove", "touchend", "touchcancel"] as const;
+  const interrupt = (event: Event): void => {
+    const target = event.target;
+    if (target instanceof Node && (view.contains(target) || view.closest(".panorama-standalone"))) clear();
+  };
+  const interruptEvents = ["mousedown", "keydown", "wheel"] as const;
   for (const event of pointerEvents) window.addEventListener(event, pointer, { capture: true, passive: false });
   for (const event of touchEvents) window.addEventListener(event, touch, { capture: true, passive: false });
+  for (const event of interruptEvents) window.addEventListener(event, interrupt, true);
   window.addEventListener("blur", clear);
   viewer.on("scenechange", clear);
   return {
     update: (at) => {
       const frames = Math.max(0, Math.min(100, at - previous)) * 0.06;
       previous = at;
+      zoom.update(frames);
       if (points.size || !frames) return;
       if (scene().control.simulatemass === "0") speed = { yaw: 0, pitch: 0 };
       if (Math.abs(speed.yaw) + Math.abs(speed.pitch) < 0.0001) return;
@@ -104,6 +119,7 @@ export function panoramaTouch(
       clear();
       for (const event of pointerEvents) window.removeEventListener(event, pointer, true);
       for (const event of touchEvents) window.removeEventListener(event, touch, true);
+      for (const event of interruptEvents) window.removeEventListener(event, interrupt, true);
       window.removeEventListener("blur", clear);
     },
   };

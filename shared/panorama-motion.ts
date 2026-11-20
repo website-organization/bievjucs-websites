@@ -33,7 +33,10 @@ export function panoramaMotion(
     interaction = performance.now();
   };
   const keyboard = panoramaKeyboard(view, navigation, interact, () => scene().control.lockedkeyboard !== "1");
-  const touch = panoramaTouch(view, viewer, scene, interact);
+  const touch = panoramaTouch(view, viewer, scene, () => {
+    velocity = 0;
+    interact();
+  });
   const zoom = (current: PanoramaScene, amount: number): void => {
     const mode = current.fov_mode ?? 0;
     const fov = originalFov(viewer.getHfov(), mode, view.clientWidth, view.clientHeight);
@@ -70,9 +73,7 @@ export function panoramaMotion(
     if (current.control.simulatemass === "0") velocity = 0;
     previous = performance.now();
   };
-  for (const target of [view, navigation]) {
-    target.addEventListener("pointerdown", begin);
-  }
+  for (const target of [view, navigation]) target.addEventListener("pointerdown", begin);
   window.addEventListener("pointerup", end);
   window.addEventListener("pointercancel", end);
   window.addEventListener("blur", blur);
@@ -135,9 +136,7 @@ export function panoramaMotion(
       }
     },
     destroy: () => {
-      for (const target of [view, navigation]) {
-        target.removeEventListener("pointerdown", begin);
-      }
+      for (const target of [view, navigation]) target.removeEventListener("pointerdown", begin);
       window.removeEventListener("pointerup", end);
       window.removeEventListener("pointercancel", end);
       window.removeEventListener("blur", blur);
