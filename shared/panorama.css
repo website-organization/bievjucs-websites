@@ -9,7 +9,7 @@
   height: clamp(260px, 55vw, 540px);
   min-height: 260px;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 0;
   background: #10212b;
 }
 
