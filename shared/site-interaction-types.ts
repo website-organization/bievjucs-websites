@@ -34,7 +34,7 @@ export interface NavigationMessages {
 }
 
 export interface SlideshowDefinition {
-  slides: { id: string; images: (InteractionImage & { href?: string })[] }[];
+  slides: { id: string; images: (InteractionImage & { href?: string; information: string })[] }[];
   autoplayMilliseconds: number;
   initialIndex: number;
 }
@@ -47,4 +47,5 @@ export interface SlideshowMessages {
   next: string;
   pause: string;
   play: string;
+  information: string;
 }

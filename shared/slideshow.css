@@ -21,6 +21,22 @@
   display: block;
   max-width: 100%;
 }
+.source-slideshow figure {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+.source-slideshow summary {
+  min-height: 44px;
+  padding: 0.5rem;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+.source-slideshow details p {
+  max-width: 65ch;
+  margin: 0.5rem;
+  overflow-wrap: anywhere;
+}
 .source-slideshow-controls {
   display: flex;
   flex-wrap: wrap;

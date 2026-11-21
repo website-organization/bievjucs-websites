@@ -7,7 +7,9 @@ export function mountSlideshow(container: HTMLElement, definition: SlideshowDefi
   if (!slides.length || slides.length > 32 || new Set(slides.map((slide) => slide.id)).size !== slides.length)
     throw new Error("Bilderfolge benötigt ihre eindeutigen vollständigen Originalzustände");
   if (
-    [messages.label, messages.gallery, messages.slide, messages.previous, messages.next, messages.pause, messages.play].some((value) => !value.trim())
+    [messages.label, messages.gallery, messages.slide, messages.previous, messages.next, messages.pause, messages.play, messages.information].some(
+      (value) => !value.trim(),
+    )
   )
     throw new Error("Lokalisierte Bilderfolgen-Bedienung fehlt");
   const interval = definition.autoplayMilliseconds;
@@ -28,13 +30,24 @@ export function mountSlideshow(container: HTMLElement, definition: SlideshowDefi
     panel.setAttribute("role", "group");
     panel.setAttribute("aria-label", `${messages.slide} ${String(index + 1)} / ${String(slides.length)}`);
     for (const original of slide.images) {
+      if (!original.alt.trim() || !original.information.trim() || original.information.length > 9600)
+        throw new Error("Originalbild benötigt seine vollständige eigene Beschreibung und Besucherinformationen");
+      const figure = document.createElement("figure");
       const image = interactionImage(original);
       if (original.href) {
         const link = document.createElement("a");
         link.href = interactionAddress(original.href);
         link.append(image);
-        panel.append(link);
-      } else panel.append(image);
+        figure.append(link);
+      } else figure.append(image);
+      const information = document.createElement("details");
+      const label = document.createElement("summary");
+      label.textContent = messages.information;
+      const text = document.createElement("p");
+      text.textContent = original.information;
+      information.append(label, text);
+      figure.append(information);
+      panel.append(figure);
     }
     root.append(panel);
     return panel;
