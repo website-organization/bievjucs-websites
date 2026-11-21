@@ -1,7 +1,4 @@
-.panorama.panorama-viewport {
-  position: fixed;
-  inset: 0;
-  z-index: 2147483646;
+.panorama:is(:fullscreen, .panorama-viewport) {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -15,8 +12,19 @@
   color: #10212b;
 }
 
-.panorama-viewport .panorama-view {
-  flex: 1;
+.panorama.panorama-viewport {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+}
+
+.panorama:is(:fullscreen, .panorama-viewport) .panorama-view {
+  flex: 1 0 auto;
   height: auto;
   min-height: min(260px, 40dvh);
+  border-radius: 0;
+}
+
+.panorama:is(:fullscreen, .panorama-viewport) > :not(.panorama-view) {
+  flex-shrink: 0;
 }
