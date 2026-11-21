@@ -66,10 +66,15 @@ export function mountSlideshow(container: HTMLElement, definition: SlideshowDefi
     toggle.disabled = reduced.matches;
     root.dataset.sourceSlideIndex = String(current);
   };
-  const previous = button(messages.previous, () => show(current - 1));
-  const next = button(messages.next, () => show(current + 1));
+  const select = (index: number): void => {
+    playing = false;
+    show(index);
+  };
+  panels.forEach((panel) => panel.addEventListener("click", () => select(current)));
+  const previous = button(messages.previous, () => select(current - 1));
+  const next = button(messages.next, () => select(current + 1));
   const indicators = slides.map((_slide, index) => {
-    const indicator = button(`${messages.slide} ${String(index + 1)}`, () => show(index));
+    const indicator = button(`${messages.slide} ${String(index + 1)}`, () => select(index));
     indicator.dataset.sourceSlideIndicator = String(index);
     return indicator;
   });
@@ -85,7 +90,7 @@ export function mountSlideshow(container: HTMLElement, definition: SlideshowDefi
     const keys: Record<string, number> = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: slides.length - 1 };
     if (!(event.key in keys)) return;
     event.preventDefault();
-    show(keys[event.key]);
+    select(keys[event.key]);
   };
   const motionChanged = (): void => show(current);
   root.addEventListener("keydown", keydown);
