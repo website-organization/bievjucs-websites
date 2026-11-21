@@ -1,5 +1,12 @@
 import type { CatalogProduct } from "./catalog-types";
 
+function measuredLimit(desktop: number, mobile: number = desktop): string {
+  if (!Number.isFinite(mobile) || mobile <= 0) throw new Error("Produktbild benötigt gültige mobile Originalmaße");
+  if (desktop === mobile) return `${desktop}px`;
+  const slope = (desktop - mobile) / (1440 - 390);
+  return `clamp(${Math.min(mobile, desktop)}px, calc(${mobile - 390 * slope}px + ${100 * slope}vw), ${Math.max(mobile, desktop)}px)`;
+}
+
 export function localCatalogAddress(value: string): string {
   const url = new URL(value, location.href);
   if (url.origin !== location.origin || url.username || url.password || !["https:", "http:"].includes(url.protocol))
@@ -34,8 +41,8 @@ export function catalogProduct(product: CatalogProduct): HTMLElement {
       maxHeight <= 0
     )
       throw new Error("Produktbild benötigt gültige Original-Darstellungsgrenzen");
-    image.style.maxWidth = `min(100%, ${maxWidth}px)`;
-    image.style.maxHeight = `min(12rem, ${maxHeight}px)`;
+    image.style.maxWidth = `min(100%, ${measuredLimit(maxWidth, product.image.mobileSize?.[0])})`;
+    image.style.maxHeight = `min(12rem, ${measuredLimit(maxHeight, product.image.mobileSize?.[1])})`;
   }
   const imageLink = link("", "catalog-product-image");
   imageLink.append(image);

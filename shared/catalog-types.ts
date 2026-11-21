@@ -3,7 +3,7 @@ export interface CatalogProduct {
   title: string;
   description: string;
   action: string;
-  image: { src: string; alt: string; maxWidth?: number; maxHeight?: number };
+  image: { src: string; alt: string; maxWidth?: number; maxHeight?: number; mobileSize?: [number, number] };
 }
 
 export interface CatalogEntry {
