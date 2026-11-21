@@ -26,7 +26,10 @@ affected-sites before after:
     node --import tsx scripts/affected.ts "$1" "$2"
 
 format-source *files:
-    node_modules/.bin/prettier --write "$@"
+    node_modules/.bin/prettier --config .prettierrc.json --no-editorconfig --write "$@"
+
+format-prepared request:
+    node --import tsx scripts/format-prepared.ts "$1"
 
 format-python *files:
     .venv/bin/ruff format "$@"
