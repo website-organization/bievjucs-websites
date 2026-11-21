@@ -1,0 +1,52 @@
+.source-slideshow {
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 0.5rem;
+  border: 1px solid #cbd5df;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #102b42;
+}
+.source-slideshow-panel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+.source-slideshow [hidden] {
+  display: none;
+}
+.source-slideshow img {
+  display: block;
+  max-width: 100%;
+}
+.source-slideshow-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+.source-slideshow button {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #7891a5;
+  border-radius: 0.4rem;
+  background: #f4f8fb;
+  color: #102b42;
+  cursor: pointer;
+}
+.source-slideshow button[aria-pressed="true"] {
+  background: #143f61;
+  color: white;
+}
+.source-slideshow :focus-visible {
+  outline: 3px solid #177aa5;
+  outline-offset: 3px;
+}
+.source-slideshow-status {
+  min-width: 5rem;
+  text-align: center;
+}

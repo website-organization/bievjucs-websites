@@ -1,0 +1,101 @@
+.source-navigation {
+  max-width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #9bb1c4;
+  border-radius: 0.75rem;
+  background: #f4f8fc;
+  color: #102b42;
+}
+.source-navigation ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 0.35rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.source-navigation a,
+.source-navigation summary {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.4rem 0.65rem;
+  box-sizing: border-box;
+  color: inherit;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.source-navigation summary {
+  border: 1px solid #9bb1c4;
+  border-radius: 0.4rem;
+}
+.source-navigation [aria-current] {
+  background: #143f61;
+  border-radius: 0.4rem;
+  color: white;
+}
+.source-navigation-branch {
+  position: relative;
+  display: flex;
+  align-items: start;
+}
+.source-navigation-branch > details > ul {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  display: block;
+  width: max-content;
+  max-width: min(26rem, 82vw);
+  max-height: 65dvh;
+  overflow: auto;
+  padding: 0.5rem;
+  border: 1px solid #9bb1c4;
+  border-radius: 0.5rem;
+  background: #f4f8fc;
+  box-shadow: 0 0.5rem 1rem #102b4230;
+}
+.source-navigation .source-navigation-languages {
+  margin-top: 0.75rem;
+  border-top: 1px solid #cbd5df;
+}
+.source-navigation-languages a {
+  width: max-content;
+  max-width: 100%;
+}
+.source-navigation-languages img {
+  flex: none;
+}
+.source-navigation-languages span {
+  overflow-wrap: normal;
+}
+.source-navigation img {
+  display: block;
+}
+.source-navigation :focus-visible {
+  outline: 3px solid #177aa5;
+  outline-offset: 3px;
+}
+@media (min-width: 56rem) {
+  .source-navigation-menu > summary {
+    display: none;
+  }
+}
+@media (max-width: 55.99rem) {
+  .source-navigation-menu > ul {
+    display: block;
+    margin-top: 0.5rem;
+  }
+  .source-navigation-branch {
+    display: block;
+  }
+  .source-navigation-branch > details > ul {
+    position: static;
+    width: auto;
+    max-width: 100%;
+    max-height: none;
+    box-shadow: none;
+  }
+}
