@@ -87,6 +87,24 @@ export function mountCollectionExports(parent: HTMLElement, data: LocationCollec
       item.append(link);
       list.append(item);
     }
+    if (data.originalBackup) {
+      const url = URL.createObjectURL(new Blob([data.originalBackup], { type: "application/json;charset=utf-8" }));
+      urls.push(url);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = data.id + ".umap";
+      const labels: Record<string, string> = {
+        de: "Komplette Kartensicherung",
+        en: "Full map backup",
+        fr: "Sauvegarde complète de la carte",
+        es: "Copia de seguridad completa del mapa",
+        ru: "Полная резервная копия карты",
+      };
+      link.textContent = labels[data.language.toLowerCase().split("-")[0]] ?? "uMap (.umap)";
+      const item = document.createElement("li");
+      item.append(link);
+      list.append(item);
+    }
     menu.append(list);
   };
   menu.addEventListener("toggle", open);
