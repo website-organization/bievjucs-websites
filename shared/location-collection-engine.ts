@@ -1,6 +1,7 @@
 import { control, divIcon, latLngBounds, map as createMap, marker, tileLayer } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { collectionContent } from "./location-collection-content";
+import { collectionLayers } from "./location-collection-layers";
 import { collectionMessages } from "./location-collection-localization";
 import type { CollectionBackground, CollectionLocation, CollectionRuntime, LocationCollection } from "./location-collection-types";
 
@@ -88,6 +89,7 @@ export function mountCollectionEngine(
     chooseBackground();
     background.addEventListener("change", chooseBackground);
     const markers = new Map<string, ReturnType<typeof marker>>();
+    const layers = collectionLayers(map, data);
     for (const entry of data.locations) {
       const icon = document.createElement("span");
       icon.className = "collection-marker-point";
@@ -97,15 +99,20 @@ export function mountCollectionEngine(
         keyboard: true,
         bubblingMouseEvents: false,
         icon: divIcon({ className: "collection-marker-control", html: icon, iconSize: [44, 44], iconAnchor: [22, 22] }),
-      }).addTo(map);
-      point.getElement()?.setAttribute("aria-label", entry.name);
-      point.getElement()?.setAttribute("data-collection-marker", entry.id);
+      });
+      point.on("add", () => {
+        point.getElement()?.setAttribute("aria-label", entry.name);
+        point.getElement()?.setAttribute("data-collection-marker", entry.id);
+      });
+      const group = entry.layer ? layers.get(entry.layer)?.group : undefined;
+      point.addTo(group ?? map);
       point.on("click", () => selected(entry));
       markers.set(entry.id, point);
     }
     const resize = new ResizeObserver(() => map.invalidateSize({ pan: false }));
     resize.observe(element);
     const select = (location: CollectionLocation): void => {
+      if (location.layer) layers.get(location.layer)?.group.addTo(map);
       for (const [id, point] of markers) {
         point.getElement()?.classList.toggle("collection-marker-selected", id === location.id);
         point.setZIndexOffset(id === location.id ? 1000 : 0);
@@ -114,6 +121,7 @@ export function mountCollectionEngine(
     };
     return {
       map,
+      layers,
       select,
       destroy: () => {
         resize.disconnect();

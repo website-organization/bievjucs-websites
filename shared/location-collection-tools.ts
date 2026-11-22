@@ -3,6 +3,7 @@ import { collectionButton, collectionContent } from "./location-collection-conte
 import { mountCollectionExports } from "./location-collection-export";
 import { collectionBounds } from "./location-collection-engine";
 import { mountCollectionFullscreen } from "./location-collection-fullscreen";
+import { mountCollectionLayerTools } from "./location-collection-layers";
 import { mountCollectionPrint } from "./location-collection-print";
 import { mountCollectionSearch } from "./location-collection-search";
 import type { CollectionMessages, CollectionRuntime, LocationCollection } from "./location-collection-types";
@@ -17,6 +18,7 @@ export function mountCollectionTools(
   background: HTMLSelectElement,
 ): () => void {
   const { map } = runtime;
+  const removeLayers = runtime.layers && mountCollectionLayerTools(toolbar, map, runtime.layers, messages, data.language);
   const removeSearch = mountCollectionSearch(toolbar, status, runtime, data, messages);
   collectionButton(messages.showAll, () => map.fitBounds(collectionBounds(data), { padding: [24, 24], maxZoom: 12 }), toolbar, "show-all");
   if (data.information?.length) {
@@ -79,6 +81,7 @@ export function mountCollectionTools(
     "clear-measurement",
   );
   return () => {
+    removeLayers?.();
     removeExports?.();
     removePrint();
     removeFullscreen();

@@ -1,4 +1,5 @@
 import type { Map as LeafletMap } from "leaflet";
+import type { collectionLayers } from "./location-collection-layers";
 
 export type LocationContent =
   | { kind: "text"; text: string }
@@ -7,6 +8,7 @@ export type LocationContent =
 
 export interface CollectionLocation {
   id: string;
+  layer?: string;
   name: string;
   latitude: number;
   longitude: number;
@@ -42,6 +44,7 @@ export interface LocationCollection {
   viewBounds?: [[number, number], [number, number]];
   information?: LocationContent[];
   locations: CollectionLocation[];
+  layers?: { id: string; name: string; visible: boolean }[];
   backgrounds: CollectionBackground[];
 }
 
@@ -78,6 +81,7 @@ export type CollectionMessages = Record<CollectionMessage, string>;
 
 export interface CollectionRuntime {
   map: LeafletMap;
+  layers?: ReturnType<typeof collectionLayers>;
   select: (location: CollectionLocation) => void;
   destroy: () => void;
 }
