@@ -32,6 +32,7 @@ export interface LocationCollection {
   longitude: number;
   zoom: number;
   scale?: boolean;
+  mapCredit?: string;
   viewBounds?: [[number, number], [number, number]];
   information?: LocationContent[];
   locations: CollectionLocation[];

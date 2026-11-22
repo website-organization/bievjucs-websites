@@ -38,6 +38,16 @@
   text-align: start;
   margin-block: 0.25rem;
 }
+.collection-print[open] label {
+  margin-block: 0.5rem;
+}
+.collection-print-frame {
+  position: fixed;
+  top: 0;
+  right: 110vw;
+  border: 0;
+  pointer-events: none;
+}
 .location-collection:fullscreen,
 .collection-screen-dialog {
   box-sizing: border-box;

@@ -105,7 +105,7 @@ export function mountLocationCollection(container: HTMLElement, data: LocationCo
             if ([messages.mapError, fallback].some((message) => status.textContent?.startsWith(message))) status.textContent = "";
           },
         );
-        removeTools = mountCollectionTools(container, toolbar, status, runtime, data, messages);
+        removeTools = mountCollectionTools(container, toolbar, status, runtime, data, messages, background);
         placeholder.hidden = true;
       } catch (error) {
         runtime?.destroy();
