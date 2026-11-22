@@ -12,6 +12,8 @@ import "./location-collection-layout.css";
 export function mountLocationCollection(container: HTMLElement, data: LocationCollection): () => void {
   validateCollection(data);
   const messages = collectionMessages(data.language);
+  const previousLanguage = container.getAttribute("lang");
+  container.lang = data.language;
   container.classList.add("location-collection");
   container.setAttribute("role", "region");
   container.setAttribute("aria-label", data.title);
@@ -133,6 +135,8 @@ export function mountLocationCollection(container: HTMLElement, data: LocationCo
     heading.remove();
     status.remove();
     layout.remove();
+    if (previousLanguage === null) container.removeAttribute("lang");
+    else container.lang = previousLanguage;
     container.classList.remove("location-collection");
     container.removeAttribute("role");
     container.removeAttribute("aria-label");
