@@ -1,5 +1,6 @@
 import { latLng, polyline, type LeafletMouseEvent } from "leaflet";
 import { collectionButton, collectionContent } from "./location-collection-content";
+import { mountCollectionExports } from "./location-collection-export";
 import { collectionBounds } from "./location-collection-engine";
 import { mountCollectionFullscreen } from "./location-collection-fullscreen";
 import { mountCollectionPrint } from "./location-collection-print";
@@ -26,6 +27,7 @@ export function mountCollectionTools(
     toolbar.append(details);
   }
   const removeFullscreen = mountCollectionFullscreen(container, toolbar, messages.fullscreen);
+  const removeExports = data.dataExport ? mountCollectionExports(toolbar, data, messages.download) : undefined;
   const removePrint = mountCollectionPrint(toolbar, runtime, data, background, messages);
   collectionButton(
     messages.locate,
@@ -77,6 +79,7 @@ export function mountCollectionTools(
     "clear-measurement",
   );
   return () => {
+    removeExports?.();
     removePrint();
     removeFullscreen();
     removeSearch();

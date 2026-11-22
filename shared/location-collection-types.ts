@@ -12,7 +12,11 @@ export interface CollectionLocation {
   longitude: number;
   color: string;
   content: LocationContent[];
-  original: unknown;
+  original: {
+    type: "Feature";
+    geometry: { type: "Point"; coordinates: number[] };
+    properties: { name: string; description?: string };
+  };
 }
 
 export interface CollectionBackground {
@@ -31,6 +35,7 @@ export interface LocationCollection {
   latitude: number;
   longitude: number;
   zoom: number;
+  dataExport?: boolean;
   scale?: boolean;
   mapCredit?: string;
   viewBounds?: [[number, number], [number, number]];

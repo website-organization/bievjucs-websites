@@ -84,3 +84,18 @@
     height: 60dvh;
   }
 }
+.collection-exports ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.collection-exports a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #164d88;
+  text-underline-offset: 0.2em;
+}
