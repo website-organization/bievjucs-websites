@@ -38,12 +38,23 @@
   text-align: start;
   margin-block: 0.25rem;
 }
-.location-collection:fullscreen {
+.location-collection:fullscreen,
+.collection-screen-dialog {
   box-sizing: border-box;
   overflow: auto;
   padding: 1rem;
   background: #fff;
   color: #172b42;
+}
+.collection-screen-dialog {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  overscroll-behavior: contain;
 }
 @media (max-width: 899px) {
   .collection-layout {
@@ -57,5 +68,9 @@
   }
   .collection-placeholder {
     padding: 1rem;
+  }
+  .collection-screen-dialog .collection-canvas,
+  .location-collection:fullscreen .collection-canvas {
+    height: 60dvh;
   }
 }

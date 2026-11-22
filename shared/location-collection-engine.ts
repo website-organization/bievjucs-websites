@@ -48,6 +48,8 @@ export function mountCollectionEngine(
   const messages = collectionMessages(data.language);
   const map = createMap(element, { attributionControl: false, zoomControl: false }).setView([data.latitude, data.longitude], data.zoom);
   try {
+    if (data.viewBounds) map.setMaxBounds(data.viewBounds);
+    if (data.scale) control.scale().addTo(map);
     control.zoom({ zoomInTitle: messages.zoomIn, zoomOutTitle: messages.zoomOut }).addTo(map);
     let active: ReturnType<typeof tileLayer> | undefined;
     const chooseBackground = (): void => {

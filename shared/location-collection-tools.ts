@@ -1,6 +1,7 @@
 import { latLng, polyline, type LeafletMouseEvent } from "leaflet";
-import { collectionButton } from "./location-collection-content";
+import { collectionButton, collectionContent } from "./location-collection-content";
 import { collectionBounds } from "./location-collection-engine";
+import { mountCollectionFullscreen } from "./location-collection-fullscreen";
 import { mountCollectionSearch } from "./location-collection-search";
 import type { CollectionMessages, CollectionRuntime, LocationCollection } from "./location-collection-types";
 
@@ -15,17 +16,14 @@ export function mountCollectionTools(
   const { map } = runtime;
   const removeSearch = mountCollectionSearch(toolbar, status, runtime, data, messages);
   collectionButton(messages.showAll, () => map.fitBounds(collectionBounds(data), { padding: [24, 24], maxZoom: 12 }), toolbar, "show-all");
-  collectionButton(
-    messages.fullscreen,
-    () => {
-      const result = document.fullscreenElement === container ? document.exitFullscreen() : container.requestFullscreen();
-      void result.catch(() => {
-        status.textContent = messages.mapError;
-      });
-    },
-    toolbar,
-    "fullscreen",
-  );
+  if (data.information?.length) {
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = messages.info;
+    details.append(summary, collectionContent(data.information));
+    toolbar.append(details);
+  }
+  const removeFullscreen = mountCollectionFullscreen(container, toolbar, messages.fullscreen);
   collectionButton(
     messages.locate,
     () => {
@@ -76,6 +74,7 @@ export function mountCollectionTools(
     "clear-measurement",
   );
   return () => {
+    removeFullscreen();
     removeSearch();
     map.stopLocate();
     map.off("locationfound", located);
