@@ -2,6 +2,7 @@ import { existsSync, lstatSync } from "node:fs";
 import { resolve } from "node:path";
 import { build, createLogger, createServer } from "vite";
 import { htmlEntries } from "./site-entries";
+import { linkedBinaryAssets } from "./linked-binary-assets";
 import { siteGuard } from "./site-guard";
 import { svgMedia } from "./svg-media";
 import { writeRelease } from "./site-release";
@@ -34,14 +35,14 @@ if (command === "build") {
   await build({
     ...configuration,
     customLogger: logger,
-    plugins: [svgMedia(), siteGuard(root)],
+    plugins: [svgMedia(), siteGuard(root), linkedBinaryAssets(root)],
     worker: { plugins: () => [svgMedia(), siteGuard(root)] },
     css: { postcss: { plugins: [] } },
     base,
     build: {
       outDir: resolve("dist", slug),
       emptyOutDir: true,
-      assetsInlineLimit: (path) => (path.toLowerCase().endsWith(".svgz") ? false : undefined),
+      assetsInlineLimit: 0,
       rollupOptions: { input: htmlEntries(root) },
     },
   });
