@@ -33,6 +33,19 @@ def main():
             ".wav",
             ".mp3",
             ".pdf",
+            ".zip",
+            ".doc",
+            ".xls",
+            ".ppt",
+            ".docx",
+            ".xlsx",
+            ".pptx",
+            ".odt",
+            ".ods",
+            ".odp",
+            ".rtf",
+            ".csv",
+            ".bin",
         }:
             continue
         lines = path.read_text().splitlines()

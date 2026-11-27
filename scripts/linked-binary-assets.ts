@@ -21,6 +21,19 @@ const extensions = new Set([
   ".wav",
   ".mp3",
   ".pdf",
+  ".zip",
+  ".doc",
+  ".xls",
+  ".ppt",
+  ".docx",
+  ".xlsx",
+  ".pptx",
+  ".odt",
+  ".ods",
+  ".odp",
+  ".rtf",
+  ".csv",
+  ".bin",
 ]);
 
 export function linkedBinaryAssets(root: string): Plugin {

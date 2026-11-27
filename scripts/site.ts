@@ -19,7 +19,7 @@ if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error("Ung
 const configuration = {
   root,
   configFile: false as const,
-  assetsInclude: ["**/*.svgz"],
+  assetsInclude: ["**/*.svgz", "**/*.{zip,doc,xls,ppt,docx,xlsx,pptx,odt,ods,odp,rtf,csv,bin}"],
   plugins: [svgMedia()],
   server: { host: "127.0.0.1", port, strictPort: true },
 };
