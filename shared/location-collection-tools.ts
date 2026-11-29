@@ -29,7 +29,7 @@ export function mountCollectionTools(
     toolbar.append(details);
   }
   const removeFullscreen = mountCollectionFullscreen(container, toolbar, messages.fullscreen);
-  const removeExports = data.dataExport ? mountCollectionExports(toolbar, data, messages.download) : undefined;
+  const removeExports = data.dataExport ? mountCollectionExports(toolbar, data, messages.download, runtime) : undefined;
   const removePrint = mountCollectionPrint(toolbar, runtime, data, background, messages);
   collectionButton(
     messages.locate,

@@ -1,4 +1,4 @@
-import type { CollectionLocation, LocationCollection } from "./location-collection-types";
+import type { CollectionLocation, CollectionRuntime, LocationCollection } from "./location-collection-types";
 
 const formats = {
   geojson: "application/geo+json",
@@ -44,10 +44,10 @@ function csvText(value: string): string {
   return '"' + text.replaceAll('"', '""') + '"';
 }
 
-function exportLocations(data: LocationCollection, format: Format): string {
-  const locations = data.locations;
+function exportLocations(locations: CollectionLocation[], format: Format): string {
   if (format === "geojson") return JSON.stringify({ type: "FeatureCollection", features: locations.map((entry) => entry.original) });
   if (format === "wkt") {
+    if (!locations.length) return "GEOMETRYCOLLECTION EMPTY";
     const points = locations.map(({ original: { geometry } }) => {
       const type = geometry.coordinates.length === 3 ? "POINT Z" : "POINT";
       return type + " (" + geometry.coordinates.join(" ") + ")";
@@ -66,18 +66,27 @@ function exportLocations(data: LocationCollection, format: Format): string {
   return xmlExport(locations, format);
 }
 
-export function mountCollectionExports(parent: HTMLElement, data: LocationCollection, label: string): () => void {
+export function mountCollectionExports(parent: HTMLElement, data: LocationCollection, label: string, runtime: CollectionRuntime): () => void {
   const menu = document.createElement("details");
   const title = document.createElement("summary");
   title.textContent = label;
   menu.className = "collection-exports";
   menu.append(title);
   const urls: string[] = [];
+  const clear = (): void => {
+    menu.querySelector("ul")?.remove();
+    for (const url of urls.splice(0)) URL.revokeObjectURL(url);
+  };
   const open = (): void => {
-    if (!menu.open || urls.length) return;
+    clear();
+    if (!menu.open) return;
+    const locations = data.locations.filter((entry) => {
+      const layer = entry.layer && runtime.layers?.get(entry.layer);
+      return !layer || runtime.map.hasLayer(layer.group);
+    });
     const list = document.createElement("ul");
     for (const format of Object.keys(formats) as Format[]) {
-      const url = URL.createObjectURL(new Blob([exportLocations(data, format)], { type: formats[format] + ";charset=utf-8" }));
+      const url = URL.createObjectURL(new Blob([exportLocations(locations, format)], { type: formats[format] + ";charset=utf-8" }));
       urls.push(url);
       const link = document.createElement("a");
       link.download = data.id + "." + format;
@@ -107,11 +116,13 @@ export function mountCollectionExports(parent: HTMLElement, data: LocationCollec
     }
     menu.append(list);
   };
+  for (const layer of runtime.layers?.values() ?? []) layer.group.on("add remove", open);
   menu.addEventListener("toggle", open);
   parent.append(menu);
   return () => {
     menu.removeEventListener("toggle", open);
-    for (const url of urls) URL.revokeObjectURL(url);
+    for (const layer of runtime.layers?.values() ?? []) layer.group.off("add remove", open);
+    clear();
     menu.remove();
   };
 }

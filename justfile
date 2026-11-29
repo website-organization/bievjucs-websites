@@ -67,3 +67,6 @@ purge-demo-local slug version sequence confirmation:
 
 check-workflows:
     .venv/bin/python scripts/check_workflows.py
+
+build-working-site slug version:
+    SITE_WORKING_VERSION="$2" node --import tsx scripts/site.ts build-working "$1"

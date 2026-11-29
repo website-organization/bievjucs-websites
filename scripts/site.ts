@@ -29,8 +29,15 @@ if (Boolean(releaseCommit) !== Boolean(releaseSequence)) throw new Error("Commit
 if (releaseCommit && (!/^[a-f0-9]{40}$/.test(releaseCommit) || !/^\d{1,12}$/.test(releaseSequence ?? ""))) {
   throw new Error("Ungültige Release-Version");
 }
-const base = releaseCommit ? `/_releases/${releaseSequence?.padStart(12, "0")}-${releaseCommit}/` : "/";
-if (command === "build") {
+const working = command === "build-working";
+const workingVersion = process.env.SITE_WORKING_VERSION;
+if (working && (!workingVersion || !/^[a-f0-9]{40}$/.test(workingVersion) || releaseCommit)) throw new Error("Arbeitsversion erforderlich");
+const base = working
+  ? `/_releases/000000000000-${workingVersion}/`
+  : releaseCommit
+    ? `/_releases/${releaseSequence?.padStart(12, "0")}-${releaseCommit}/`
+    : "/";
+if (command === "build" || working) {
   const logger = createLogger();
   await build({
     ...configuration,
@@ -46,8 +53,8 @@ if (command === "build") {
       rollupOptions: { input: htmlEntries(root) },
     },
   });
-  if (logger.hasWarned) throw new Error(`all_websites/${slug}/index.html: Website-Build enthält Warnungen`);
-  writeRelease(slug, releaseCommit, releaseSequence);
+  if (logger.hasWarned && !working) throw new Error(`all_websites/${slug}/index.html: Website-Build enthält Warnungen`);
+  if (!working) writeRelease(slug, releaseCommit, releaseSequence);
 } else if (command === "preview") {
   const server = await createServer(configuration);
   await server.listen();
