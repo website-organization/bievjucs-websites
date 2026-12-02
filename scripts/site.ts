@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { build, createLogger, createServer } from "vite";
 import { htmlEntries } from "./site-entries";
 import { linkedBinaryAssets } from "./linked-binary-assets";
+import { siteTextConstants } from "./site-text-constants";
 import { siteGuard } from "./site-guard";
 import { svgMedia } from "./svg-media";
 import { writeRelease } from "./site-release";
@@ -20,7 +21,7 @@ const configuration = {
   root,
   configFile: false as const,
   assetsInclude: ["**/*.svgz", "**/*.{zip,doc,xls,ppt,docx,xlsx,pptx,odt,ods,odp,rtf,csv,bin}"],
-  plugins: [svgMedia()],
+  plugins: [siteTextConstants(root), svgMedia()],
   server: { host: "127.0.0.1", port, strictPort: true },
 };
 const releaseCommit = process.env.SITE_RELEASE_COMMIT;
@@ -42,7 +43,7 @@ if (command === "build" || working) {
   await build({
     ...configuration,
     customLogger: logger,
-    plugins: [svgMedia(), siteGuard(root), linkedBinaryAssets(root)],
+    plugins: [siteTextConstants(root), svgMedia(), siteGuard(root), linkedBinaryAssets(root)],
     worker: { plugins: () => [svgMedia(), siteGuard(root)] },
     css: { postcss: { plugins: [] } },
     base,
