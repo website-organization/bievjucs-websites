@@ -7,3 +7,4 @@ dist/
 __pycache__/
 .ruff_cache/
 package-lock.json
+!all_websites/*/package-lock.json

@@ -3,6 +3,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from independent_checks import check_independent_projects, independent_root
+
 
 def run(*arguments):
     subprocess.run(arguments, check=True)
@@ -17,6 +19,8 @@ def main():
     files = git_files("ls-files", "-z", "--cached", "--others", "--exclude-standard")
     existing = [Path(name) for name in sorted(files) if Path(name).is_file()]
     for path in existing:
+        if path.name == "package-lock.json" and independent_root(path) is not None:
+            continue
         if path.suffix.lower() in {
             ".png",
             ".jpg",
@@ -64,12 +68,15 @@ def main():
         if not re.fullmatch("[0-9a-f]{40}", base):
             raise SystemExit("LINT_BASE_SHA muss eine Commit-SHA sein")
         changed |= files if set(base) == {"0"} else git_files("diff", base, "HEAD", "--name-only", "-z", "--diff-filter=ACMR")
+    check_independent_projects(changed)
+    changed = {name for name in changed if independent_root(name) is None}
+    shared_files = {name for name in files if independent_root(name) is None}
     if changed & {"pyproject.toml", "requirements.txt"}:
-        changed |= {name for name in files if name.endswith(".py")}
+        changed |= {name for name in shared_files if name.endswith(".py")}
     if changed & {"tsconfig.json", "eslint.config.ts", "package.json", ".prettierrc.json"}:
-        changed |= {name for name in files if name.endswith((".ts", ".tsx"))}
+        changed |= {name for name in shared_files if name.endswith((".ts", ".tsx"))}
     if changed & {".htmlvalidate.json", ".prettierrc.json"}:
-        changed |= {name for name in files if name.endswith(".html")}
+        changed |= {name for name in shared_files if name.endswith(".html")}
     changed_paths = [name for name in sorted(changed) if Path(name).is_file()]
     python_files = [name for name in changed_paths if name.endswith(".py")]
     typescript_files = [name for name in changed_paths if name.endswith((".ts", ".tsx"))]
@@ -80,7 +87,7 @@ def main():
         run(".venv/bin/ruff", "format", "--check", *python_files)
     if typescript_files:
         run("node_modules/.bin/eslint", "--max-warnings", "0", *typescript_files)
-        run("node_modules/.bin/tsc", "--noEmit")
+        run("just", "typecheck")
     if html_files:
         run("node_modules/.bin/html-validate", *html_files)
     if css_files or html_files:

@@ -56,6 +56,10 @@ const common = ["tsconfig.json", ...dependencies(resolve("scripts/site.ts"), roo
 const affected = sites.filter((slug) => {
   const direct = [...changed].some((path) => path.startsWith(`all_websites/${slug}/`));
   const siteRoot = resolve("all_websites", slug);
+  if (existsSync(resolve(siteRoot, "package.json"))) {
+    const tools = ["scripts/site.ts", "scripts/independent-site.ts", "scripts/site-release.ts", "scripts/release-version.ts"];
+    return direct || tools.some((path) => changed.has(path));
+  }
   const imported = new Set<string>();
   const visited = new Set<string>();
   const transitive = htmlEntries(siteRoot).some((entry) => [...dependencies(entry, siteRoot, visited, imported)].some((path) => changed.has(path)));

@@ -7,6 +7,7 @@ import { siteTextConstants } from "./site-text-constants";
 import { siteGuard } from "./site-guard";
 import { svgMedia } from "./svg-media";
 import { writeRelease } from "./site-release";
+import { independentSite } from "./independent-site";
 
 const [command, slug] = process.argv.slice(2);
 if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error("Ungültiger Website-Slug");
@@ -38,7 +39,9 @@ const base = working
   : releaseCommit
     ? `/_releases/${releaseSequence?.padStart(12, "0")}-${releaseCommit}/`
     : "/";
-if (command === "build" || working) {
+if (existsSync(resolve(root, "package.json"))) {
+  independentSite(root, slug, command, base, port);
+} else if (command === "build" || working) {
   const logger = createLogger();
   await build({
     ...configuration,

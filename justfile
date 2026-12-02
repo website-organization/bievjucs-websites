@@ -38,7 +38,7 @@ check-styles *files:
     node --import tsx scripts/check-styles.ts "$@"
 
 typecheck:
-    node_modules/.bin/tsc --noEmit
+    node --import tsx scripts/typecheck.ts
 
 manual-python file:
     .venv/bin/python "$1"
