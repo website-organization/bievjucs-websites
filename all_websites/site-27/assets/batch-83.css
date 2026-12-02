@@ -1,9 +1,0 @@
-.header .logo, .header .head-nav { min-width: 0; }
-#nav_main_container { gap: 0 8px; justify-content: flex-start; }
-#nav_main_container > a { min-width: 0; max-width: 100%; }
-@media (max-width: 640px) {
-  .header { flex-wrap: wrap; }
-  .head-nav { width: 100%; align-items: flex-start; }
-  #topmenu_container, .inner-page #topmenu_container { display: flex; }
-  #langmenu_fluid_dropdown { left: 0; right: auto; }
-}

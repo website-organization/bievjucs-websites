@@ -1,8 +1,0 @@
-.header > *, .contact-grid > *, .contact-form, fieldset { min-width: 0; }
-.contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.contact-grid a, .contact-subnav a, .contact-sidebar a { overflow-wrap: anywhere; }
-#nav_main_container > a { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
-.contact-form textarea { max-width: 100%; }
-@media (max-width: 640px) {
-  .contact-grid { grid-template-columns: minmax(0, 1fr); }
-}
