@@ -1,0 +1,47 @@
+import image0 from "../../../assets/original-4d55041b09134cfcd027.jpg?url";
+import image1 from "../../../assets/original-cf9e1fc48700e12b303e.jpg?url";
+import image2 from "../../../assets/original-b70b0b4318486b459e98.jpg?url";
+import image3 from "../../../assets/original-e03b9d7fb2b7a4b94b8f.jpg?url";
+import image4 from "../../../assets/original-8eab3cf2e570e2a824ad.jpg?url";
+import image5 from "../../../assets/original-9f7600658f407ece0f64.jpg?url";
+import image6 from "../../../assets/original-a7ebe6a02bdb5c181567.jpg?url";
+import image7 from "../../../assets/original-f65d2207636114c354b5.jpg?url";
+import image8 from "../../../assets/original-04e5a87e5bdbee546af0.jpg?url";
+import image9 from "../../../assets/original-168dfaebbfafaf1af2d8.jpg?url";
+import image10 from "../../../assets/original-e2bd84956021c25c5310.jpg?url";
+import image11 from "../../../assets/original-792a2ef52ff37a83f308.jpg?url";
+import image12 from "../../../assets/original-93885435607e1e8339a1.jpg?url";
+import image13 from "../../../assets/original-5abcef5ca08e4b282528.jpg?url";
+import image14 from "../../../assets/original-98793264253c7c9ea07e.jpg?url";
+import image15 from "../../../assets/original-d133d2d858f681fd26db.jpg?url";
+import image16 from "../../../assets/original-afa09d62e89aa94a7ad8.jpg?url";
+import image17 from "../../../assets/original-cff3fa647fdef80fac34.jpg?url";
+import image18 from "../../../assets/original-c847c3a376cd29918335.jpg?url";
+import image19 from "../../../assets/original-edd76150b02212e67896.jpg?url";
+import image20 from "../../../assets/original-e8d48d22ade235d41ecb.jpg?url";
+import image21 from "../../../assets/original-f822d4ffef267517ae46.jpg?url";
+
+export const images5: [string, number, number, string][] = [
+  [image0, 920, 690, "nails014.jpg"],
+  [image1, 307, 230, "nails097.jpg"],
+  [image2, 321, 230, "1.jpg"],
+  [image3, 227, 230, "nails125.jpg"],
+  [image4, 409, 230, "nails130.jpg"],
+  [image5, 409, 230, "nails150.jpg"],
+  [image6, 329, 230, "8.jpg"],
+  [image7, 276, 230, "7.jpg"],
+  [image8, 288, 230, "3.jpg"],
+  [image9, 369, 230, "6.jpg"],
+  [image10, 318, 230, "s6.jpg"],
+  [image11, 348, 230, "s1.jpg"],
+  [image12, 347, 230, "s2.jpg"],
+  [image13, 306, 230, "s3.jpg"],
+  [image14, 303, 230, "s4.jpg"],
+  [image15, 281, 230, "s5.jpg"],
+  [image16, 291, 230, "2.jpg"],
+  [image17, 357, 230, "4.jpg"],
+  [image18, 297, 230, "5.jpg"],
+  [image19, 265, 230, "9.jpg"],
+  [image20, 309, 230, "10.jpg"],
+  [image21, 327, 230, "11.jpg"],
+];

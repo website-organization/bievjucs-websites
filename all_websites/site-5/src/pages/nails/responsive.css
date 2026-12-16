@@ -1,0 +1,34 @@
+@media (max-width: 767px) {
+  .nails-page {
+    padding: 40px 20px 56px;
+  }
+  .nails-design {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .nails-design figure {
+    max-width: 500px;
+  }
+  .nails-section {
+    padding-top: 56px;
+  }
+  .nails-tinted {
+    margin-top: 56px;
+    padding: 24px 20px;
+  }
+  .nails-example-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .nails-price-list > div {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .nails-offer {
+    padding: 20px;
+  }
+}
+@media (max-width: 479px) {
+  .nails-example-grid {
+    grid-template-columns: 1fr;
+  }
+}

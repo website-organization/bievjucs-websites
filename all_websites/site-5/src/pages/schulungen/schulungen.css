@@ -1,0 +1,136 @@
+.training-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 32px;
+  color: #29232b;
+  font:
+    18px/1.6 system-ui,
+    sans-serif;
+}
+.training-page h1,
+.training-page h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  line-height: 1.15;
+  color: #321b3b;
+}
+.training-page h1 {
+  font-size: clamp(40px, 5vw, 64px);
+  margin: 16px 0 24px;
+}
+.training-page h2 {
+  font-size: clamp(30px, 3.5vw, 42px);
+  margin: 0 0 24px;
+}
+.training-page h3 {
+  font-size: 21px;
+  line-height: 1.4;
+  margin: 28px 0 16px;
+}
+.training-page h4 {
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+.training-page p {
+  margin: 0 0 20px;
+}
+.training-page a {
+  color: #702b60;
+  text-underline-offset: 4px;
+}
+.training-page :focus-visible {
+  outline: 3px solid #702b60;
+  outline-offset: 4px;
+}
+.training-page section {
+  scroll-margin-top: 32px;
+}
+.training-hero {
+  padding: 72px 0 56px;
+  max-width: 900px;
+}
+.training-eyebrow {
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  color: #702b60;
+  font-weight: 650;
+}
+.training-lead {
+  max-width: 740px;
+  font-size: 21px;
+}
+.course-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 32px;
+}
+.course-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.training-organization {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  background: #f2e8ef;
+  padding: 40px;
+}
+.training-organization div {
+  max-width: 700px;
+}
+.training-organization img {
+  flex: 0 0 auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+.course-section {
+  padding: 80px 0;
+  border-bottom: 1px solid #d9cbd6;
+}
+.course-heading {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 24px;
+}
+.course-heading h2 {
+  max-width: 900px;
+  font-size: 36px;
+}
+.course-number {
+  font:
+    36px/1.2 Georgia,
+    serif;
+  color: #702b60;
+}
+.course-body {
+  max-width: 740px;
+  margin-left: 96px;
+}
+.course-intro {
+  font-size: 21px;
+}
+.course-topics {
+  padding-left: 24px;
+}
+.course-topics li {
+  margin-bottom: 8px;
+}
+.course-day {
+  margin: 24px 0;
+  padding-left: 24px;
+  border-left: 3px solid #d65a9c;
+}
+.course-included {
+  background: #f2e8ef;
+  padding: 24px 32px;
+  margin-top: 32px;
+}
+.course-included h3 {
+  margin-top: 0;
+}
+.training-request {
+  padding: 80px 0;
+  max-width: 760px;
+}

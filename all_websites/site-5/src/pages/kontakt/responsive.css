@@ -1,0 +1,62 @@
+@media (max-width: 1199px) {
+  .contact-page {
+    margin: 0 32px;
+  }
+  .contact-columns {
+    gap: 48px;
+  }
+}
+@media (max-width: 767px) {
+  .contact-page {
+    margin: 0 20px;
+    padding-top: 40px;
+  }
+  .contact-lead {
+    font-size: 18px;
+  }
+  .section-navigation {
+    gap: 4px 24px;
+    margin-bottom: 48px;
+  }
+  .contact-columns {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .request-panel {
+    padding: 24px 20px;
+  }
+  .directions,
+  .gift-section {
+    margin-top: 56px;
+  }
+  .map-frame,
+  .map-consent {
+    height: 370px;
+  }
+  .map-consent {
+    padding: 20px;
+  }
+  .map-consent h3 {
+    font-size: 27px;
+  }
+  .map-consent p {
+    margin-bottom: 12px;
+  }
+  .map-views {
+    gap: 6px;
+  }
+  .map-views button {
+    padding: 10px 12px;
+  }
+  .gift-section {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .gift-decoration {
+    min-height: 190px;
+  }
+  .gift-section .button {
+    width: 100%;
+    text-align: center;
+  }
+}

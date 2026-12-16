@@ -1,0 +1,47 @@
+.gift-section {
+  margin-top: 96px;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 64px;
+  align-items: center;
+}
+.gift-decoration {
+  position: relative;
+  min-height: 250px;
+  display: grid;
+  place-content: center;
+  color: #321b3b;
+  background: #f2e8ef;
+  font:
+    40px Georgia,
+    serif;
+}
+.gift-decoration::before {
+  content: "";
+  position: absolute;
+  left: 18%;
+  width: 14px;
+  height: 100%;
+  background: #702b60;
+}
+.gift-decoration span {
+  position: absolute;
+  top: 24px;
+  left: 18%;
+  width: 44px;
+  height: 30px;
+  border: 5px solid #702b60;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-20deg);
+}
+.gift-decoration span::after {
+  content: "";
+  position: absolute;
+  width: 34px;
+  height: 21px;
+  border: 5px solid #702b60;
+  border-radius: 50% 50% 0;
+  left: -37px;
+  top: -19px;
+  transform: rotate(45deg);
+}

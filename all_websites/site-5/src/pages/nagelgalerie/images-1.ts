@@ -1,0 +1,63 @@
+import image0 from "../../../assets/original-43028ac8343b4ec219ac.jpg?url";
+import image1 from "../../../assets/original-040fe73ee523c9b14378.jpg?url";
+import image2 from "../../../assets/original-6bf2dfe6b12c24177de3.jpg?url";
+import image3 from "../../../assets/original-7f61f742b8d392622d6a.jpg?url";
+import image4 from "../../../assets/original-4df18a6e0ba74d8a9710.jpg?url";
+import image5 from "../../../assets/original-9088a5a5346a29991fa9.jpg?url";
+import image6 from "../../../assets/original-121b1326284265548a2a.jpg?url";
+import image7 from "../../../assets/original-e0fae5647b39f5623bac.jpg?url";
+import image8 from "../../../assets/original-c2605d3c7c07f0f79da9.jpg?url";
+import image9 from "../../../assets/original-db0db3d99225cac66dcb.jpg?url";
+import image10 from "../../../assets/original-22b1ae1134344a4c510b.jpg?url";
+import image11 from "../../../assets/original-a9bc9c0130b1ff392552.jpg?url";
+import image12 from "../../../assets/original-4ac5839f20a521869100.jpg?url";
+import image13 from "../../../assets/original-b750ef65697639ff3f76.jpg?url";
+import image14 from "../../../assets/original-52cd5a98de294281b728.jpg?url";
+import image15 from "../../../assets/original-d3a6092500dec6dfe9b8.jpg?url";
+import image16 from "../../../assets/original-71dcf3f9fe019c584247.jpg?url";
+import image17 from "../../../assets/original-5ce28d29f999e88b693b.jpg?url";
+import image18 from "../../../assets/original-dff855725097d49df54e.jpg?url";
+import image19 from "../../../assets/original-69dd3d4d057738a74cf9.jpg?url";
+import image20 from "../../../assets/original-9d1fced6ec923bd86ce5.jpg?url";
+import image21 from "../../../assets/original-247cce10373b07152402.jpg?url";
+import image22 from "../../../assets/original-059e454be314192ed9e1.jpg?url";
+import image23 from "../../../assets/original-33e222ffca9c30abdeb2.jpg?url";
+import image24 from "../../../assets/original-16de0b0599cae9569610.jpg?url";
+import image25 from "../../../assets/original-9ab85b7277b6e6fc2913.jpg?url";
+import image26 from "../../../assets/original-7b7cc7d4ae6bc0e0176e.jpg?url";
+import image27 from "../../../assets/original-1f201b2dcc1a54bdc4f1.jpg?url";
+import image28 from "../../../assets/original-785997cd99145d2bd896.jpg?url";
+import image29 from "../../../assets/original-659aaefed351bfd694b8.jpg?url";
+
+export const images1: [string, number, number, string][] = [
+  [image0, 800, 600, "nails119.jpg"],
+  [image1, 800, 600, "nails121.jpg"],
+  [image2, 800, 600, "nails122.jpg"],
+  [image3, 800, 600, "nails124.jpg"],
+  [image4, 920, 690, "nails087.jpg"],
+  [image5, 800, 600, "nails117.jpg"],
+  [image6, 800, 600, "nails118.jpg"],
+  [image7, 920, 690, "nails030.jpg"],
+  [image8, 920, 690, "nails097.jpg"],
+  [image9, 920, 690, "nails080.jpg"],
+  [image10, 800, 600, "nails111.jpg"],
+  [image11, 800, 600, "nails112.jpg"],
+  [image12, 800, 600, "nails113.jpg"],
+  [image13, 800, 600, "nails114.jpg"],
+  [image14, 800, 600, "nails115.jpg"],
+  [image15, 800, 600, "nails116.jpg"],
+  [image16, 920, 690, "nails004.jpg"],
+  [image17, 920, 690, "nails005.jpg"],
+  [image18, 920, 690, "nails006.jpg"],
+  [image19, 920, 690, "nails007.jpg"],
+  [image20, 920, 690, "nails008.jpg"],
+  [image21, 920, 690, "nails009.jpg"],
+  [image22, 920, 690, "nails108.jpg"],
+  [image23, 920, 690, "nails011.jpg"],
+  [image24, 920, 690, "nails012.jpg"],
+  [image25, 920, 690, "nails013.jpg"],
+  [image26, 920, 690, "nails100.jpg"],
+  [image27, 920, 690, "nails015.jpg"],
+  [image28, 920, 690, "nails016.jpg"],
+  [image29, 920, 690, "nails017.jpg"],
+];

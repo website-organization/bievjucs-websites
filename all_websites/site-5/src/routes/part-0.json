@@ -1,0 +1,11 @@
+[
+  { "id": "start", "path": "/index.html", "title": "Manu’s Nail Art – Nails und Lashes in Neufahrn" },
+  { "id": "nails", "path": "/nails.html", "title": "Nails – Gestaltung, Preise und Pflege" },
+  { "id": "lashes", "path": "/lashes.html", "title": "Lashes – Behandlung, Preise, Pflege und Galerie" },
+  { "id": "nagelgalerie", "path": "/nagelgalerie.html", "title": "Nagelgalerie – Originalarbeiten" },
+  { "id": "schulungen", "path": "/schulungen.html", "title": "Lashes-Schulungen" },
+  { "id": "ueber-mich", "path": "/ueber-mich.html", "title": "Manuela Fellberg – Person und Qualifikationen" },
+  { "id": "kontakt", "path": "/kontakt.html", "title": "Kontakt, Anfahrt und Gutscheine" },
+  { "id": "impressum", "path": "/impressum.html", "title": "Impressum" },
+  { "id": "datenschutz", "path": "/datenschutz.html", "title": "Datenschutz" }
+]

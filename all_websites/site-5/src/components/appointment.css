@@ -1,0 +1,39 @@
+.appointment-form {
+  max-width: 760px;
+}
+.appointment-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.appointment-form input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  border: 1px solid #a68d9f;
+  border-radius: 3px;
+  padding: 10px 12px;
+  margin-bottom: 18px;
+  color: #29232b;
+  background: #fffdfa;
+}
+.appointment-form .form-note {
+  font-size: 15px;
+}
+.form-result {
+  margin: 16px 0 0;
+  font-size: 16px;
+}
+.form-result:empty {
+  margin: 0;
+}
+.form-result[role="alert"] {
+  color: #8c203a;
+}
+@media (max-width: 767px) {
+  .appointment-form button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,141 @@
+.start-page {
+  color: #29232b;
+  background: #faf7f2;
+  font-family: system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.start-page h1,
+.start-page h2 {
+  font-family: Georgia, serif;
+  font-weight: 500;
+  line-height: 1.12;
+  color: #321b3b;
+}
+.start-hero {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 72px 40px 80px;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 48px;
+  align-items: center;
+}
+.start-location {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #702b60;
+  margin: 0 0 24px;
+}
+.start-page h1 {
+  font-size: clamp(40px, 4.5vw, 64px);
+  margin: 0;
+  letter-spacing: -0.035em;
+}
+.start-accent {
+  display: block;
+  width: 56px;
+  height: 3px;
+  background: #d65a9c;
+  margin: 32px 0;
+}
+.start-lead {
+  margin: 0 0 24px;
+}
+.start-experience {
+  margin: 0;
+  font-size: 15px;
+}
+.start-work {
+  margin: 0;
+}
+.start-work img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 120px 4px 4px 4px;
+}
+.start-work figcaption {
+  font-size: 15px;
+  padding-top: 12px;
+}
+.start-services {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  padding: 48px 0 80px;
+  border-top: 1px solid #d9cbd6;
+}
+.start-number {
+  color: #702b60;
+  font-size: 15px;
+  margin: 0 0 16px;
+}
+.start-page h2 {
+  font-size: 40px;
+  margin: 0 0 24px;
+}
+.start-services p:last-child {
+  max-width: 460px;
+  margin: 0;
+}
+.start-personal {
+  background: #f2e8ef;
+  padding: 80px max(32px, calc((100% - 1120px) / 2));
+}
+.start-personal-heading {
+  margin-bottom: 48px;
+}
+.start-benefits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 64px;
+}
+.start-benefits h3 {
+  font-size: 20px;
+  margin: 0 0 12px;
+  color: #321b3b;
+}
+.start-benefits p {
+  margin: 0;
+}
+@media (max-width: 1199px) {
+  .start-services {
+    margin: 0 32px;
+  }
+}
+@media (max-width: 767px) {
+  .start-hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 48px 20px;
+  }
+  .start-page {
+    font-size: 17px;
+  }
+  .start-page h1 {
+    font-size: 40px;
+  }
+  .start-page h2 {
+    font-size: 30px;
+  }
+  .start-work img {
+    border-top-left-radius: 80px;
+  }
+  .start-services {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin: 0 20px;
+    padding: 40px 0 48px;
+  }
+  .start-personal {
+    padding: 48px 20px;
+  }
+  .start-benefits {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}

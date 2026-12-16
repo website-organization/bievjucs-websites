@@ -1,0 +1,52 @@
+.nails-example-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.nails-example-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.nails-example-grid a {
+  align-self: start;
+}
+.nails-dialog {
+  max-width: min(94vw, 1000px);
+  max-height: 94vh;
+  padding: 20px;
+  border: 0;
+  background: #faf7f2;
+  color: #29232b;
+}
+.nails-dialog::backdrop {
+  background: rgb(25 13 30 / 85%);
+}
+.nails-dialog img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: 68vh;
+  margin: 16px auto;
+}
+.nails-dialog button {
+  min-height: 44px;
+  padding: 8px 20px;
+  background: #702b60;
+  color: white;
+  border: 0;
+  cursor: pointer;
+}
+.nails-page :focus-visible {
+  outline: 3px solid #702b60;
+  outline-offset: 4px;
+}
+.nails-page a {
+  color: #702b60;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.nails-page #anfrage {
+  max-width: 760px;
+}

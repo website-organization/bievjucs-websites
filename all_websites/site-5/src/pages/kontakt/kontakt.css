@@ -1,0 +1,88 @@
+.contact-page {
+  max-width: 1120px;
+  margin: auto;
+  padding: 64px 0 0;
+}
+.contact-heading {
+  max-width: 850px;
+}
+.eyebrow {
+  color: #702b60;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  margin: 0 0 16px;
+}
+.contact-heading h1 {
+  margin: 0 0 24px;
+}
+.contact-lead {
+  font-size: 21px;
+}
+.section-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  border-block: 1px solid #d9cbd6;
+  padding: 12px 0;
+  margin: 32px 0 64px;
+}
+.section-navigation a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+.contact-columns {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 80px;
+  align-items: start;
+}
+.contact-page section {
+  scroll-margin-top: 24px;
+}
+.contact-page h2 {
+  margin: 0 0 24px;
+}
+.contact-person {
+  font-size: 22px;
+  font-family: Georgia, serif;
+}
+.contact-details address {
+  font-style: normal;
+  margin-bottom: 32px;
+}
+.contact-list {
+  margin: 0 0 24px;
+}
+.contact-list > div {
+  border-top: 1px solid #d9cbd6;
+  padding: 14px 0;
+}
+.contact-list dt {
+  font-size: 15px;
+  color: #51434e;
+}
+.contact-list dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+.contact-list a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+.whatsapp-link {
+  display: inline-flex;
+  gap: 20px;
+  min-height: 44px;
+  align-items: center;
+}
+.request-panel {
+  padding: 32px;
+  background: #f2e8ef;
+  border-top: 3px solid #702b60;
+}
+.directions {
+  margin-top: 96px;
+}
